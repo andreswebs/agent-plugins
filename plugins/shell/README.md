@@ -1,7 +1,8 @@
 # shell
 
 Skills for the command line: write and review defensive Bash scripts and BATS
-tests, query and reshape JSON with jq, test CLI programs with shelltestrunner,
+tests, write portable POSIX sh scripts verified under dash and busybox ash,
+query and reshape JSON with jq, test CLI programs with shelltestrunner,
 and do engineering arithmetic and estimation with bc.
 
 ## Skills
@@ -9,6 +10,7 @@ and do engineering arithmetic and estimation with bc.
 | Skill       | What it does                                                                                                                                   | Claude Code        |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
 | `bash`      | Conventions and defensive patterns for Bash scripts, shell libraries and BATS tests, with a triage gate for which features a script has earned | `/shell:bash`      |
+| `posix`     | Conventions and defensive patterns for portable POSIX sh scripts, with dash and busybox ash as the baseline and a verify script that runs each file under both | `/shell:posix`     |
 | `jq`        | The jq CLI and language for querying, filtering, transforming and building JSON and JSON Lines                                                 | `/shell:jq`        |
 | `shelltest` | Writes shelltestrunner `.test` files for command-line programs                                                                                 | `/shell:shelltest` |
 | `math`      | Calculations with bc, Fermi estimation, capacity planning and SRE math such as percentiles, Little's Law and error budgets                     | `/shell:math`      |
@@ -19,6 +21,9 @@ Every skill also loads on its own when a request matches its description.
 
 - `bash`: `shellcheck` and `shfmt`, plus `bats-core` for tests. Its patterns
   assume GNU coreutils, with documented probes for BSD and macOS.
+- `posix`: `shellcheck` and `shfmt`. Running scripts under dash and busybox ash
+  needs `docker` or `podman`; without one the skill falls back to lint and
+  syntax checks and reports the script as unverified.
 - `jq`: `jq`.
 - `shelltest`: `shelltestrunner`.
 - `math`: `bc`.

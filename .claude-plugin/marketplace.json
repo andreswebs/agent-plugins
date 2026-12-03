@@ -28,7 +28,7 @@
     {
       "name": "shell",
       "source": "./plugins/shell",
-      "description": "Skills for the command line: defensive Bash scripting, jq for JSON, shelltestrunner tests, and calculations with bc",
+      "description": "Skills for the command line: defensive Bash scripting, portable POSIX sh verified on dash and busybox ash, jq for JSON, shelltestrunner tests, and calculations with bc",
       "category": "development"
     },
     {
