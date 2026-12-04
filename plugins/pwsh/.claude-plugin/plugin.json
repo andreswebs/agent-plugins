@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "pwsh",
+  "displayName": "PowerShell",
+  "version": "0.1.0",
+  "description": "Skills for PowerShell: writing, reviewing and verifying PowerShell scripts and modules",
+  "author": {
+    "name": "Andre Silva",
+    "email": "andreswebs@pm.me"
+  },
+  "homepage": "https://github.com/andreswebs/agent-plugins/tree/main/plugins/pwsh",
+  "repository": "https://github.com/andreswebs/agent-plugins",
+  "license": "MIT",
+  "keywords": ["powershell", "pwsh", "scripting"]
+}

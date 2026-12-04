@@ -66,6 +66,12 @@
       "source": "./plugins/brazil-public-data",
       "description": "Skills for Brazilian public data: municipal statistics from IBGE and municipal official gazettes from Querido Diário, with every request logged",
       "category": "research"
+    },
+    {
+      "name": "pwsh",
+      "source": "./plugins/pwsh",
+      "description": "Skills for PowerShell: writing, reviewing and verifying PowerShell scripts and modules",
+      "category": "development"
     }
   ]
 }
