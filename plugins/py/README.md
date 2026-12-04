@@ -21,6 +21,9 @@ Every skill also loads on its own when a request matches its description.
   `uvx pyright`) when they are not installed.
 - `ruff`, `ty` and `pyright` for the skills that use them.
 
+The skills were last verified against ty 1.1, ruff 0.17, uv 0.13 and
+pyright 1.1.414.
+
 ## Compatibility
 
 | Client                      | Reads                                      |

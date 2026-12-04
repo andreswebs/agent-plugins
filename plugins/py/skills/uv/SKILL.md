@@ -70,6 +70,27 @@ uvx <tool>@<version> <args>  # Run a specific version of a tool
   well-known tools.
 - Only use `uv tool install` only when specifically requested by the user.
 
+### Experimental commands
+
+uv has front-ends for formatting, type checking and dependency auditing. All
+three are experimental and print a warning on every run:
+
+```sh
+uv format             # Format the project with ruff
+uv check              # Type-check the project with ty
+uv audit              # Report known vulnerabilities in the project's dependencies
+```
+
+**Important:**
+
+- Use `uv format` and `uv check` only where the project already does (CI,
+  task runner, contributor docs). Otherwise run ruff and ty directly.
+- `uv format` selects its own ruff version, which can be older than the one
+  `uvx ruff` or the project's pinned ruff provides. The two can disagree on the
+  same files. Pass `--version` to match the project's ruff.
+- `uv audit` has no direct-tool equivalent. Run it when the user asks for a
+  dependency audit, and say that it is experimental.
+
 ### Pip interface
 
 **Use when:** Legacy workflows with `requirements.txt` or manual environment

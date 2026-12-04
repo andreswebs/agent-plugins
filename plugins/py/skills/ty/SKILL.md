@@ -34,15 +34,43 @@ mypy, Pyright, and other type checkers.
 ty check                      # Check all files in current directory
 ty check path/to/file.py      # Check specific file
 ty check src/                 # Check specific directory
+ty check --watch              # Recheck when files change
+ty check --output-format concise   # One diagnostic per line
 ```
+
+Other output formats: `full` (default), `github`, `gitlab`, `junit`, `sarif`.
+
+Warnings fail the run: `ty check` exits 1 on any warning or error. Pass
+`--exit-zero-on-warning` to fail on errors only.
+
+### Explaining a diagnostic
+
+```sh
+ty explain rule invalid-explicit-return   # What the rule checks and why
+```
+
+Read the explanation before changing code to satisfy a rule you do not
+recognise.
+
+### Applying fixes
+
+```sh
+ty check --fix path/to/file.py   # Apply the fixes ty marks as safe
+```
+
+Scope fixes to the files you are editing. Only run `--fix` on a whole project
+when the user asks for it.
 
 ### Rule configuration
 
 ```sh
 ty check --error possibly-unresolved-reference   # Treat as error
 ty check --warn division-by-zero                 # Treat as warning
-ty check --ignore unresolved-import              # Disable rule
+ty check --ignore import-not-found               # Disable rule
 ```
+
+A renamed rule still works under its old name but adds a `renamed-rule`
+warning, which fails the run. Use the name ty prints in the diagnostic.
 
 ### Python version targeting
 
@@ -69,9 +97,11 @@ include = ["src/**/*.py"]
 exclude = ["**/migrations/**"]
 
 [tool.ty.terminal]
-output-format = "full"
-error-on-warning = false
+output-format = "concise"
 ```
+
+`terminal.error-on-warning` defaults to `true`. Leave it alone unless the
+project already sets it.
 
 ### Per-file overrides
 
@@ -87,10 +117,31 @@ include = ["tests/**", "**/test_*.py"]
 possibly-unresolved-reference = "warn"
 ```
 
-## Language server
+## Stricter checking
 
-This plugin automatically configures the ty language server for Python files
-(`.py` and `.pyi`).
+ty has no single strict mode. Strictness is opted into piece by piece, and only
+when the user asks for it:
+
+```toml
+[tool.ty.analysis]
+strict-generic-narrowing = true      # isinstance(x, list) narrows to list[Unknown]
+strict-equality-semantics = true     # x == "a" does not narrow x to Literal["a"]
+return-type-inference = "always"     # Infer returns of unannotated functions
+
+[tool.ty.rules]
+unsound-return = "warn"              # Returning a partially Any type
+missing-type-argument = "warn"       # Generic used without type arguments
+disjoint-cast = "warn"               # cast() between non-overlapping types
+```
+
+These three rules are off by default. ty does not report missing parameter or
+return annotations; use strict Pyright when a project requires them.
+
+## Versions
+
+Patch releases of ty only fix bugs. Minor releases can change type-checking
+behavior and report new errors, so a project should pin ty and run the pinned
+version (`uv run ty`) in CI.
 
 ## Migrating from other tools
 
@@ -98,9 +149,11 @@ This plugin automatically configures the ty language server for Python files
 
 ```sh
 mypy .                        → ty check
-mypy --strict .               → ty check --error-on-warning
 mypy path/to/file.py          → ty check path/to/file.py
 ```
+
+`mypy --strict` has no one-flag equivalent. See
+[Stricter checking](#stricter-checking).
 
 ### Pyright → ty
 
@@ -114,12 +167,14 @@ pyright path/to/file.py       → ty check path/to/file.py
 ### Don't add ignore comments
 
 Fix type errors instead of suppressing them. Only add ignore comments when
-explicitly requested by the user. Use `ty: ignore`, not `type: ignore`, and
-prefer rule-specific ignores:
+explicitly requested by the user. The same goes for `ty check --add-ignore`,
+which writes a `ty: ignore` comment for every diagnostic in the project: never
+run it unprompted. Use `ty: ignore`, not `type: ignore`, and prefer
+rule-specific ignores:
 
 ```python
 # Good: rule-specific ignore
-x = undefined_var  # ty: ignore[possibly-unresolved-reference]
+x = undefined_var  # ty: ignore[unresolved-reference]
 
 # Bad: blanket ty ignore
 x = undefined_var  # ty: ignore

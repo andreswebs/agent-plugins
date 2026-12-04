@@ -17,7 +17,9 @@ Written to be generic so it applies to any project with similar scripts.
   ```
 
 - Three checkers must all pass clean, in this order of authority:
-  1. `ruff` for style and lint.
+  1. `ruff` for style and lint. Clean means `ruff check` passes with the
+     project's ruff configuration, or with ruff's default rules where the
+     project has none.
   2. `pyright` in **strict** mode for typing (this is what an editor with
      Pylance/Pyright surfaces as red squiggles; it is usually the source of
      "a bunch of lint errors").
@@ -45,9 +47,11 @@ Two traps account for almost all of the noise:
 ### 1. Reproduce what the editor sees
 
 Install the scripts' declared dependencies into the project `.venv` so the
-language server can resolve imports:
+language server can resolve imports. Create `.venv` first if it does not exist;
+the commands below fail without it:
 
 ```sh
+[ -d .venv ] || uv venv
 uv pip install --python .venv/bin/python ${DEPS}   # e.g. pyyaml, requests
 ```
 
@@ -57,6 +61,17 @@ Run each checker. Start with the cheap ones:
 uvx ruff check ${SCRIPT_DIR}/
 VIRTUAL_ENV=.venv uvx ty check ${SCRIPT_DIR}/
 ```
+
+ty can also resolve each script's inline dependencies itself, without `.venv`.
+This is a preview feature of ty and may change:
+
+```sh
+uvx ty check -c 'project-manager.script="uv"' ${SCRIPT_DIR}/
+```
+
+Prefer the `.venv` form, so that ty and Pyright resolve imports from the same
+environment. Use the preview form when scripts declare conflicting dependencies
+or different Python versions.
 
 Reproduce strict Pyright. Because Pyright ignores dot-directories and needs a
 config for strict mode, use a throwaway config outside the repo and pass the
@@ -164,16 +179,21 @@ def iter_files(paths: list[Path]) -> Iterator[Path]:
     yield f
 ```
 
-### 4. Incidental ruff fixes worth taking
+### 4. Ruff fixes
 
-- `subprocess.run(...)` without `check=`: add `check=False` (or `True`) to
-  silence `PLW1510` and make intent explicit.
-- `read_text()` / `open()` without encoding: add `encoding="utf-8"` to match
-  common project convention and silence encoding warnings.
+Fix everything `ruff check` reports. Ruff's default rule set is large, so
+expect findings beyond style. A common one in scripts:
 
-Do not chase the full `--select ALL` ruff set. Rules like `T201` (print found)
-and `D103` (missing docstring) are noise for CLI scripts and are not part of
-this standard.
+- `subprocess.run(...)` without `check=` (`PLW1510`): add `check=False` (or
+  `True`) to make intent explicit.
+
+One convention is worth following although ruff does not report it by default:
+
+- `read_text()` / `open()` without encoding: add `encoding="utf-8"`.
+
+Do not widen the rule set to `--select ALL`. Rules like `T201` (print found)
+and `D103` (missing docstring) are off by default, are noise for CLI scripts,
+and are not part of this standard.
 
 ### 5. Verify
 
@@ -195,6 +215,12 @@ functions is enough.
 - If `.venv` is git-ignored and there is no `pyproject.toml`, installing deps
   into `.venv` is a local editor convenience and does not affect the tracked
   repo or how the scripts run under `uv`.
+- ty does not bundle type stubs for third-party libraries, and Pyright does.
+  For a library that ships no types of its own (PyYAML, for example), ty sees
+  untyped signatures until the matching stub package (`types-PyYAML`) is in
+  `.venv`. Installing it is optional: it makes ty as precise as Pyright on
+  calls into that library, and it is the first thing to rule out when the two
+  checkers disagree about such a call.
 - The scripts remain runnable with `uv run` throughout; the inline PEP 723
   metadata is the source of truth for dependencies, and `.venv` only mirrors it
   for the editor.
