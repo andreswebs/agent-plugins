@@ -253,6 +253,15 @@ resource "azurerm_role_definition" "sweep" {
       "Microsoft.Web/sites/read",
       "Microsoft.Web/serverfarms/read",
 
+      # Regional usage against limit, read by az-quota-read.bash. The App
+      # Service usages operation is absent from the provider's operation
+      # catalogue, so no exact string exists for it: the wildcard is the
+      # narrowest one that can cover it, and is unproven until the role is
+      # validated.
+      "Microsoft.Web/locations/*/read",
+      "Microsoft.Storage/locations/usages/read",
+      "Microsoft.ContainerInstance/locations/usages/read",
+
       "Microsoft.Storage/storageAccounts/read",
       "Microsoft.Sql/*/read",
       "Microsoft.DBforPostgreSQL/*/read",

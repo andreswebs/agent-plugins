@@ -2,14 +2,15 @@
 
 Skills and MCP servers for operating Azure subscriptions and Azure DevOps
 organisations: map an unfamiliar subscription or Azure DevOps organisation and
-rank what to look at first, estimate costs from public retail prices, and look
+rank what to look at first, check a subscription's quotas before building in
+it, estimate costs from public retail prices, and look
 things up in Microsoft Learn.
 
 ## Skills
 
 | Skill                    | What it does                                                                                                                                                                                                                    | Claude Code                         |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| `az-sub-orienteering`    | Read-only sweep of a subscription you did not build: inventory, identity, exposure, network, governance, cost and more, then a ranked triage of the findings                                                                    | `/azure-ops:az-sub-orienteering`    |
+| `az-sub-orienteering`    | Read-only sweep of a subscription you did not build: inventory, identity, exposure, network, governance, cost and more, then a ranked triage of the findings. Also reads a subscription's quotas, size restrictions and provider registrations before a design is built in it | `/azure-ops:az-sub-orienteering`    |
 | `az-devops-orienteering` | Read-only sweep of an Azure DevOps organisation you did not build: access, people and administrators, hidden projects, repository review controls, pipeline history and agents, boards and in-flight work, then a ranked triage | `/azure-ops:az-devops-orienteering` |
 | `azure-pricing`          | Queries the public Azure Retail Prices API for cost estimates and pricing comparisons                                                                                                                                           | `/azure-ops:azure-pricing`          |
 

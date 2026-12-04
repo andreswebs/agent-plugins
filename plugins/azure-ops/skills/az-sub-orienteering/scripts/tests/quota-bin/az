@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Stand-in for the az calls az-quota-read.bash makes. Serves FAKE_AZ_DIR/<key>.json,
+# preferring <key>.<region>.json; a <key>.err or <key>.<region>.err beside it makes
+# the call fail with that text on stderr. Every invocation is appended to calls.log.
+
+set -o errexit
+set -o nounset
+set -o pipefail
+
+function serve() {
+    local -r key="${1}" region="${2}"
+    local candidate
+    for candidate in "${key}.${region}" "${key}"; do
+        if [ -e "${FAKE_AZ_DIR}/${candidate}.err" ]; then
+            cat "${FAKE_AZ_DIR}/${candidate}.err" >&2
+            return 1
+        fi
+        if [ -e "${FAKE_AZ_DIR}/${candidate}.json" ]; then
+            cat "${FAKE_AZ_DIR}/${candidate}.json"
+            return 0
+        fi
+    done
+    echo "ERROR: no fixture for ${key}" >&2
+    return 1
+}
+
+function main() {
+    echo "${*}" >>"${FAKE_AZ_DIR}/calls.log"
+
+    local words=()
+    while [ "${#}" -gt 0 ] && [[ "${1}" != --* ]]; do
+        words+=("${1}")
+        shift
+    done
+    local -r command="${words[*]}"
+
+    local region="" url=""
+    while [ "${#}" -gt 0 ]; do
+        case "${1}" in
+        --location)
+            region="${2}"
+            shift 2
+            ;;
+        --url)
+            url="${2}"
+            shift 2
+            ;;
+        *) shift ;;
+        esac
+    done
+
+    case "${command}" in
+    "account show")
+        echo '{"name":"Fixture Subscription","tenant":"11111111-1111-1111-1111-111111111111","type":"user"}'
+        ;;
+    "account get-access-token")
+        echo "ERROR: no token in tests" >&2
+        return 1
+        ;;
+    "provider list") serve providers "" ;;
+    "role assignment list") serve role-assignments "" ;;
+    "monitor activity-log list") serve activity "" ;;
+    "vm list-usage") serve vm-usage "${region}" ;;
+    "vm list-skus") serve vm-skus "${region}" ;;
+    "network list-usages") serve network-usage "${region}" ;;
+    "storage account show-usage") serve storage-usage "${region}" ;;
+    "rest")
+        local key
+        case "${url}" in
+        */providers/Microsoft.Web/locations/*) key="web-usages" ;;
+        */providers/Microsoft.Sql/locations/*) key="sql-usages" ;;
+        */providers/Microsoft.ContainerInstance/locations/*) key="aci-usages" ;;
+        */subscriptions/*) key="subscription" ;;
+        *)
+            echo "ERROR: unexpected url ${url}" >&2
+            return 1
+            ;;
+        esac
+        region="${url#*/locations/}"
+        region="${region%%/*}"
+        serve "${key}" "${region}"
+        ;;
+    *)
+        echo "ERROR: unexpected az command: ${command}" >&2
+        return 1
+        ;;
+    esac
+}
+
+if [[ "${BASH_SOURCE[0]:-${0}}" == "${0}" ]]; then
+    main "${@}"
+fi

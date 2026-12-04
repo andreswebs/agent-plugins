@@ -50,6 +50,40 @@ no create/delete/update/set/start/stop verb appears anywhere in the scripts.
 | `Microsoft.CostManagement/query`    | Cost Management Reader, or equivalent | It is an **action**, not a read, so a role built only from `*/read` will not cover it                |
 | `Microsoft.Management/getEntities`  | Management group read                 | Fails harmlessly if the principal has no management-group scope; the hierarchy section is then blank |
 
+### The quota reading
+
+`az-quota-read.bash` is separate from the sweep and reads this:
+
+| Reading                               | Provider surface                                                        | In the role through                                 |
+| ------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
+| Offer type, provider list             | `Microsoft.Resources` subscription and provider registrations           | The inventory actions                               |
+| Role assignments                      | `Microsoft.Authorization` role assignments                              | The identity actions                                |
+| Activity log                          | `Microsoft.Insights` event values                                       | `Microsoft.Insights/*/read`                         |
+| Virtual machine cores, sizes          | `Microsoft.Compute` location usages and SKUs                            | `Microsoft.Compute/*/read`                          |
+| Network                               | `Microsoft.Network` location usages                                     | `Microsoft.Network/*/read`                          |
+| SQL                                   | `Microsoft.Sql` location usages                                         | `Microsoft.Sql/*/read`                              |
+| Storage                               | `Microsoft.Storage` location usages                                     | `Microsoft.Storage/locations/usages/read`           |
+| Container Instances                   | `Microsoft.ContainerInstance` location usages                           | `Microsoft.ContainerInstance/locations/usages/read` |
+| App Service                           | `Microsoft.Web` location usages                                         | `Microsoft.Web/locations/*/read`, unproven          |
+
+**The App Service line is the weak one.** The usages operation the script calls
+is in neither the live operation catalogue nor Microsoft's published
+permissions list, so there is no exact string to grant. The wildcard matches
+catalogued location reads (operations, stacks, managed APIs, deleted sites) and
+is the narrowest string that can also cover an uncatalogued
+`locations/usages/read`. Whether it does is settled only by the validation
+below; built-in Reader does read the endpoint. If the App Service section of
+`limits.md` comes back "could not read: access denied" under the custom role,
+that is this line, not the subscription.
+
+A role applied before these three lines were added does not have them: apply
+again, or the Storage, Container Instances and App Service sections read
+"could not read".
+
+A provider named with `--providers` is looked up in the provider list, which
+the role already reads. Reading that provider's own usages by hand needs its
+read action, which built-in Reader has and this role does not.
+
 ## The two data-plane reads, which control-plane RBAC does not cover
 
 This is the part that surprises people, and it is worth stating plainly:
@@ -77,7 +111,7 @@ no account key is ever needed and `listKeys` stays out of the role.
 Built from `*/read` on the providers above, plus the Cost Management action.
 
 Every action string below was checked against the live catalogue, glob-matched
-against the full operation list for all 34 namespaces:
+against the full operation list for all 35 namespaces:
 
 ```sh
 az provider operation show --namespace "${NAMESPACE}" --output json |
@@ -129,6 +163,9 @@ matter: Azure matches action strings case-insensitively.
     "Microsoft.App/*/read",
     "Microsoft.Web/sites/read",
     "Microsoft.Web/serverfarms/read",
+    "Microsoft.Web/locations/*/read",
+    "Microsoft.Storage/locations/usages/read",
+    "Microsoft.ContainerInstance/locations/usages/read",
     "Microsoft.Storage/storageAccounts/read",
     "Microsoft.Sql/*/read",
     "Microsoft.DBforPostgreSQL/*/read",

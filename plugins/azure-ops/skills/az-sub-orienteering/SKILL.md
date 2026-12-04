@@ -1,6 +1,6 @@
 ---
 name: az-sub-orienteering
-description: Orienteer an Azure subscription you did not build. Use when asked to discover, inventory, assess, or map an unfamiliar or inherited subscription, when someone asks what runs in a subscription or how exposed it is, when navigating or ranking the reports of a previous sweep, or when comparing several subscriptions. Also when asked what access a sweep needs, or how to provision a least-privilege role for one. The sweep itself is read-only; needs az CLI, jq, GNU coreutils.
+description: Orienteer an Azure subscription you did not build. Use when asked to discover, inventory, assess, or map an unfamiliar or inherited subscription, when someone asks what runs in a subscription or how exposed it is, when navigating or ranking the reports of a previous sweep, or when comparing several subscriptions. Also when asked what access a sweep needs, or how to provision a least-privilege role for one. Also before building in a subscription, to check its quotas, VM size restrictions and provider registrations against a design, when a deployment failed for quota, or to prepare a quota request. The sweep itself is read-only; needs az CLI, jq, GNU coreutils.
 metadata:
   argument-hint: "[subscription id] [--only module,...]"
 ---
@@ -216,6 +216,47 @@ is a fact about the period, not a gap. When anything was not retrieved the
 script still writes both files, ends stderr with a summary line, and exits 2;
 it exits 1 without writing when no subscription returned rows. Carry "Not
 retrieved" entries into findings as blind spots, never as zero cost.
+
+## Before building: quota readiness
+
+Not part of a sweep, and needs none first: the subscription may be empty. Use
+it when a design is about to be built in a subscription, when a deployment
+failed for quota, or when a quota request is being prepared.
+
+Read [references/quota-readiness.md](references/quota-readiness.md) and work
+its steps. It settles scope with the person, then runs:
+
+```sh
+scripts/az-quota-read.bash --subscription "${SUBSCRIPTION_ID}" --region "${REGION}" \
+    --sizes "${VM_SIZES}" --providers "${EXTRA_PROVIDERS}"
+```
+
+| Flag                       | Effect                                                               |
+| -------------------------- | -------------------------------------------------------------------- |
+| `--region, -r R[,R]`       | Regions to read, as the CLI spells them. Required                    |
+| `--subscription, -s ID`    | Target. Default `AZURE_SUBSCRIPTION_ID`, else the az CLI default     |
+| `--sizes SIZE[,SIZE]`      | VM sizes the design names: one row each, available or closed where   |
+| `--providers NS[,NS]`      | Namespaces the design needs beyond the ones read: state and offer    |
+| `--activity-offset SPAN`   | How far back the activity log is read. Default `2d`                  |
+| `--output-dir, -o DIR`     | Replaces the `quota/` directory below                                |
+
+Every call is a read: it registers no provider, requests no quota and creates
+nothing. Exit 0 means every call returned; exit 2 means the reports were
+written and some calls failed, each listed in its report as a limit that was
+not read.
+
+```text
+.local/tmp/az-sub-discovery/<subscription>/quota/
+  subscription/raw/      offer, provider list, role assignments, activity log
+  subscription/extract/  the last two with nobody named
+  <region>/raw/          usages per service, the full VM size list
+  <region>/extract/      per size: family, zones, restrictions
+  <region>/limits.md     the report, safe to keep
+  history/<Generated>/   earlier limits.md of each region
+```
+
+`raw/` names people and is not for a shared record; `extract/` and `limits.md`
+are. To compare with another subscription, run again with its id.
 
 ## Permissions
 
