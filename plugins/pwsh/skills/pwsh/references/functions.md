@@ -4,7 +4,7 @@ Patterns for the `function`, `pipeline`, and `whatif` tags. Each section is owed
 
 ## `function`: the advanced function
 
-A function that other code calls is an advanced function: it behaves like a cmdlet, so callers get `-ErrorAction`, `-Verbose`, and the rest for free.
+A function called from outside its script or module is an advanced function: it behaves like a cmdlet, so callers get `-ErrorAction`, `-Verbose`, and the rest for free. A helper, called only from its own file or module, owes none of this section: the Floor covers it.
 
 ```powershell
 function Get-FileDigest {
@@ -74,7 +74,7 @@ What the shape carries:
 - **`[OutputType()]` names what is emitted.** For a custom object, name the type as a string and set `PSTypeName` on the object, so callers and formatters can recognise it.
 - **Objects are emitted as they are produced.** Collecting results in a list and returning it at the end makes the caller wait and holds everything in memory.
 - **Errors go through `$PSCmdlet`**, not `throw`. `references/errors.md` has the reason and the patterns.
-- **No preference variables are set.** The function inherits them from its caller.
+- **No preference variables are set.** The function inherits them from its caller. The one exception is the native-call workaround for Windows PowerShell in `references/desktop.md`.
 
 Reuse the standard parameter names where they fit: `Path`, `LiteralPath`, `Name`, `Id`, `Credential`, `Force`, `PassThru`. A function that changes something emits nothing by default and returns the changed object under `-PassThru`.
 
@@ -147,6 +147,7 @@ function Remove-StaleFile {
 - `ShouldProcess(target, action)` sits directly around the change, once per item, so `-WhatIf` lists exactly what would change.
 - `ConfirmImpact = 'High'` is for a destructive change: the command then asks before each one unless the caller passes `-Confirm:$false`. An unattended caller must pass it.
 - A function that only reads, such as one with the verb `Get`, `Test`, or `Find`, does not declare `SupportsShouldProcess`.
+- A helper that makes the change declares `[CmdletBinding(SupportsShouldProcess)]` so that it has `$PSCmdlet.ShouldProcess`, and the lint requires it on a verb such as `Set`, `New`, or `Remove`. That does not fire the `function` tag: the helper keeps `throw` and owes no help block.
 
 A script supports the same switches by declaring them on its own `param()` block: `[CmdletBinding(SupportsShouldProcess)]`. Built-in cmdlets that the script calls then honour `-WhatIf` without further code.
 
@@ -156,4 +157,10 @@ A script supports the same switches by declaring them on its own `param()` block
 Remove-StaleFile -LiteralPath $logDirectory -Days 30 -WhatIf:$WhatIfPreference -Confirm:$false
 ```
 
-The reverse also matters: `-WhatIf` applies to every cmdlet the code calls, including ones that must still run, such as writing a report of what would change. Pass `-WhatIf:$false` to those.
+The reverse also matters: `-WhatIf` applies to every cmdlet the code calls, including ones that must still run, such as writing a log or a report of what would change. Pass `-WhatIf:$false` to those.
+
+A dry run finishes at once, asks nothing, and reports success:
+
+- `ShouldProcess` comes before any prompt that feeds the change, so a dry run does not ask for a value it will not use.
+- A wait or a polling loop that precedes the change is skipped when `$WhatIfPreference` is true.
+- The script exits `0` after a dry run, not with the code that means work is left.

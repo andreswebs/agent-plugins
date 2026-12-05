@@ -65,13 +65,13 @@ It is off by default. Do not turn it on for a script that calls a tool whose non
 
 Measured on PowerShell 7.6:
 
-| Script run with `pwsh -File` ends by...            | Exit code |
-| -------------------------------------------------- | --------- |
-| running to the end                                 | `0`       |
-| running to the end after a non-terminating error   | `0`       |
-| running to the end after a failed native command   | `0`       |
-| an uncaught terminating error                      | `1`       |
-| `exit 5`                                           | `5`       |
-| not starting: file not found                       | `64`      |
+| Script run with `pwsh -File` ends by...          | Exit code |
+| ------------------------------------------------ | --------- |
+| running to the end                               | `0`       |
+| running to the end after a non-terminating error | `0`       |
+| running to the end after a failed native command | `0`       |
+| an uncaught terminating error                    | `1`       |
+| `exit 5`                                         | `5`       |
+| not starting: file not found                     | `64`      |
 
 So a script whose callers read its exit code runs under the `Stop` preference, tests `$LASTEXITCODE` after native calls, and uses `exit` with a documented code for each failure a caller must tell apart.

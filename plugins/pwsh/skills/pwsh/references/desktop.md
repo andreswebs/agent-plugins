@@ -24,26 +24,28 @@ The default profile is Windows PowerShell 5.1 on Windows Server 2019. Pass `-Com
 | Windows PowerShell 5.1, Server 2019    | `win-8_x64_10.0.17763.0_5.1.17763.316_x64_4.0.30319.42000_framework`  |
 | Windows PowerShell 5.1, Windows 10 Pro | `win-48_x64_10.0.17763.0_5.1.17763.316_x64_4.0.30319.42000_framework` |
 
+A function the file defines under a name that a recorded profile also holds, such as `Write-Log`, is reported as unavailable at every call. Rename the function.
+
 The lint does not see automatic variables that 5.1 lacks, such as `$IsWindows`, commands from modules outside the profile, or behaviour that differs between versions. Only a run on Windows PowerShell 5.1 proves the script works there. When no such machine is at hand, say that the script was linted for 5.1 and not run on it, and build the script so its first run can be a safe one: a `-WhatIf` pass, or a preflight that checks its preconditions and changes nothing.
 
 ## Not available in 5.1
 
 Syntax cannot be gated behind a version test: a file that contains it does not parse on 5.1 at all.
 
-| PowerShell 7 only                                  | Write for 5.1                                                                    |
-| -------------------------------------------------- | -------------------------------------------------------------------------------- |
-| Ternary `a ? b : c`, `??`, `??=`, `?.`, `?[]`      | `if` and `else`                                                                  |
-| Pipeline chain operators `&&` and `\|\|`           | Separate statements that test `$?` or `$LASTEXITCODE`                            |
-| `ForEach-Object -Parallel`                         | Sequential code, or `Start-Job`                                                  |
-| `$IsWindows`, `$IsLinux`, `$IsMacOS`               | `$PSVersionTable.PSVersion.Major -lt 6 -or $IsWindows`                           |
-| `Join-Path` with more than one child path          | Nested `Join-Path` calls                                                         |
-| `-Encoding utf8NoBOM`, `utf8BOM`                   | `[System.IO.File]::WriteAllText()` with `[System.Text.UTF8Encoding]::new($false)` |
-| `ConvertFrom-Json -AsHashtable`, `-Depth`          | Read properties from the object `ConvertFrom-Json` returns                       |
-| `Test-Json`                                        | `ConvertFrom-Json` inside `try` and `catch`                                      |
-| `Get-Content -AsByteStream`                        | `Get-Content -Encoding Byte`                                                     |
-| `clean { }` block, `Get-Error`, `$PSStyle`         | `try` and `finally` in place of `clean`                                          |
-| `$PSNativeCommandUseErrorActionPreference`         | Test `$LASTEXITCODE` after every native call                                     |
-| `Invoke-WebRequest` without `-UseBasicParsing`     | Pass `-UseBasicParsing` in unattended code                                       |
+| PowerShell 7 only                              | Write for 5.1                                                                     |
+| ---------------------------------------------- | --------------------------------------------------------------------------------- |
+| Ternary `a ? b : c`, `??`, `??=`, `?.`, `?[]`  | `if` and `else`                                                                   |
+| Pipeline chain operators `&&` and `\|\|`       | Separate statements that test `$?` or `$LASTEXITCODE`                             |
+| `ForEach-Object -Parallel`                     | Sequential code, or `Start-Job`                                                   |
+| `$IsWindows`, `$IsLinux`, `$IsMacOS`           | `$PSVersionTable.PSVersion.Major -lt 6 -or $IsWindows`                            |
+| `Join-Path` with more than one child path      | Nested `Join-Path` calls                                                          |
+| `-Encoding utf8NoBOM`, `utf8BOM`               | `[System.IO.File]::WriteAllText()` with `[System.Text.UTF8Encoding]::new($false)` |
+| `ConvertFrom-Json -AsHashtable`, `-Depth`      | Read properties from the object `ConvertFrom-Json` returns                        |
+| `Test-Json`                                    | `ConvertFrom-Json` inside `try` and `catch`                                       |
+| `Get-Content -AsByteStream`                    | `Get-Content -Encoding Byte`                                                      |
+| `clean { }` block, `Get-Error`, `$PSStyle`     | `try` and `finally` in place of `clean`                                           |
+| `$PSNativeCommandUseErrorActionPreference`     | Test `$LASTEXITCODE` after every native call                                      |
+| `Invoke-WebRequest` without `-UseBasicParsing` | Pass `-UseBasicParsing` in unattended code                                        |
 
 A parameter that only some versions have is detected on the command, not from the version number:
 
@@ -57,6 +59,7 @@ None of these raises a parse error or a lint finding.
 
 - **File encoding.** In 5.1 the default depends on the command: `Out-File` and the `>` redirection write UTF-16, `Set-Content` writes the system's ANSI code page, and `-Encoding utf8` writes a byte order mark. Pass `-Encoding` on every write, and where a file must be UTF-8 without a byte order mark, write it with `[System.IO.File]::WriteAllText()`.
 - **Source encoding.** 5.1 reads a script file that has no byte order mark as ANSI, so a non-ASCII character in a string literal arrives corrupted. Keep the source ASCII, or save the file as UTF-8 with a byte order mark.
+- **A native command's error stream.** On 5.1, with the `Stop` preference, redirecting a native command's error stream, as in `2>&1`, turns the first line the command writes there into a terminating error, whatever its exit code. In the function that makes the call, set `$ErrorActionPreference = 'Continue'` before it, with a comment giving this reason, and test `$LASTEXITCODE` after it. The assignment is local to the function. In top-level script code, restore the preference in `finally`.
 - **Native arguments.** 5.1 rebuilds the command line of a native executable from the argument array, and arguments that contain double quotes or end in a backslash can be split or merged. Keep such values out of native arguments where possible, pass them through a file or standard input, and test the exact call on 5.1.
 - **`.Count` on a single object.** A scalar that is not a collection may have no `Count` on 5.1, which is an error under strict mode. Wrap the result in `@()` first, as the Floor requires.
 - **Web requests.** A 4xx or 5xx reply is thrown as a `WebException` on 5.1, with the reply on the exception. On 7 it is an `HttpResponseException`, unless `-SkipHttpErrorCheck` is passed.
@@ -67,11 +70,11 @@ None of these raises a parse error or a lint finding.
 
 When the same code must also run on PowerShell 7, use the replacement, which works on both:
 
-| Windows PowerShell only                   | Works on both                         |
-| ----------------------------------------- | ------------------------------------- |
-| `Get-WmiObject`, `Invoke-WmiMethod`       | `Get-CimInstance`, `Invoke-CimMethod` |
-| `Get-EventLog`                            | `Get-WinEvent`                        |
-| `New-WebServiceProxy`                     | `Invoke-RestMethod`                   |
+| Windows PowerShell only             | Works on both                         |
+| ----------------------------------- | ------------------------------------- |
+| `Get-WmiObject`, `Invoke-WmiMethod` | `Get-CimInstance`, `Invoke-CimMethod` |
+| `Get-EventLog`                      | `Get-WinEvent`                        |
+| `New-WebServiceProxy`               | `Invoke-RestMethod`                   |
 
 ## Launching
 

@@ -17,11 +17,11 @@ pwsh -NoLogo -NoProfile -NonInteractive -File ./scripts/Invoke-Backup.ps1 -Liter
 
 Anything longer than one short expression goes in a `.ps1` file and runs with `-File`. `-Command` takes a string, and that string is parsed twice: first by the outer shell, then by PowerShell.
 
-| Outer shell writes                         | PowerShell receives                 |
-| ------------------------------------------ | ----------------------------------- |
-| `pwsh -Command "Write-Output $HOME"`       | the shell's `$HOME`, already pasted |
-| `pwsh -Command "$x = 1; $x"`               | ` = 1; ` and a syntax error         |
-| `pwsh -Command '$x = 1; $x'`               | the script as written               |
+| Outer shell writes                   | PowerShell receives                 |
+| ------------------------------------ | ----------------------------------- |
+| `pwsh -Command "Write-Output $HOME"` | the shell's `$HOME`, already pasted |
+| `pwsh -Command "$x = 1; $x"`         | `= 1;` and a syntax error           |
+| `pwsh -Command '$x = 1; $x'`         | the script as written               |
 
 When `-Command` is unavoidable, wrap the script in single quotes in a POSIX shell, so that every `$` reaches PowerShell. A script that itself needs single quotes, here-strings, JSON, or a regular expression has outgrown `-Command`: write a file. Never stack quoting across more than one interpreter.
 

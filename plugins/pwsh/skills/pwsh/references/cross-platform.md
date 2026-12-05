@@ -16,15 +16,15 @@ Branch on the platform only for what truly differs. Most of the differences belo
 
 ## What differs
 
-| Windows habit                                 | Portable form                                                          |
-| --------------------------------------------- | ---------------------------------------------------------------------- |
-| `$env:USERNAME`, `$env:COMPUTERNAME`          | `[System.Environment]::UserName`, `[System.Environment]::MachineName`  |
-| `$env:TEMP`                                   | `[System.IO.Path]::GetTempPath()`                                      |
-| `$env:USERPROFILE`, `$env:APPDATA`            | `$HOME`, `[System.Environment]::GetFolderPath()`                       |
-| `"$directory\$name"`                          | `Join-Path -Path $directory -ChildPath $name`                          |
-| `$env:PATH -split ';'`                        | `$env:PATH -split [System.IO.Path]::PathSeparator`                     |
-| `tool.exe`                                    | `tool`, resolved with `Get-Command -Name tool -CommandType Application` |
-| `Get-CimInstance`, the registry, services     | No equivalent: guard with a platform test                              |
+| Windows habit                             | Portable form                                                           |
+| ----------------------------------------- | ----------------------------------------------------------------------- |
+| `$env:USERNAME`, `$env:COMPUTERNAME`      | `[System.Environment]::UserName`, `[System.Environment]::MachineName`   |
+| `$env:TEMP`                               | `[System.IO.Path]::GetTempPath()`                                       |
+| `$env:USERPROFILE`, `$env:APPDATA`        | `$HOME`, `[System.Environment]::GetFolderPath()`                        |
+| `"$directory\$name"`                      | `Join-Path -Path $directory -ChildPath $name`                           |
+| `$env:PATH -split ';'`                    | `$env:PATH -split [System.IO.Path]::PathSeparator`                      |
+| `tool.exe`                                | `tool`, resolved with `Get-Command -Name tool -CommandType Application` |
+| `Get-CimInstance`, the registry, services | No equivalent: guard with a platform test                               |
 
 `$env:USERNAME` and `$env:TEMP` are empty on Linux and macOS, so a path built from them silently points somewhere else.
 

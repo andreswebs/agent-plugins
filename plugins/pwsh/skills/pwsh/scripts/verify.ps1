@@ -18,6 +18,8 @@ Output is one line per finding, sorted by file, line, column, and rule:
     <file>:<line>:<column>: <severity> <rule>: <message>
 
 followed by one summary line. Findings are text because the reader is an agent or a CI log.
+Findings of one rule with one message in one file are reported on a single line, at the first
+position, with the count and the other line numbers appended. The summary counts every finding.
 
 Exit codes: 0 every file is clean; 1 at least one parse error, or finding of severity Warning or
 Error; 2 the check could not run (a path is missing, or PSScriptAnalyzer is not installed, in which
@@ -37,7 +39,8 @@ Name of the PSScriptAnalyzer compatibility profile used for files that target Wi
 The default is Windows PowerShell 5.1 on Windows Server 2019.
 
 .PARAMETER Fix
-Rewrites the files with the corrections PSScriptAnalyzer can apply, then reports what is left.
+Rewrites the files with PSScriptAnalyzer's corrections for layout, casing, and aliases, then reports
+what is left. No other rule's correction is applied.
 
 .EXAMPLE
 pwsh -NoProfile -File scripts/verify.ps1 ./build.ps1 ./src
@@ -71,6 +74,16 @@ $exitFindings = 1
 $exitCannotRun = 2
 $maximumRestarts = 2
 $failingSeverities = @('Warning', 'Error', 'ParseError')
+# The only corrections -Fix applies. Other rules also offer one, and PSUseSingularNouns renames a
+# function's definition without its call sites, which leaves a file that parses and fails when run.
+$fixableRules = @(
+    'PSPlaceOpenBrace'
+    'PSPlaceCloseBrace'
+    'PSUseConsistentIndentation'
+    'PSUseConsistentWhitespace'
+    'PSUseCorrectCasing'
+    'PSAvoidUsingCmdletAliases'
+)
 
 $restartArguments = [System.Collections.Generic.List[string]]::new()
 if ($PSBoundParameters.ContainsKey('Target')) {
@@ -259,18 +272,39 @@ foreach ($file in $files) {
         $fileSettings['Rules'] = $rules
     }
 
+    $reportIndex = @{}
     $hadByteOrderMark = Test-ByteOrderMark -File $file
-    $findings = Invoke-Analyzer -File $file -AnalyzerSettings $fileSettings -ApplyFix:$Fix
-    # -Fix saves the file with a UTF-8 byte order mark, which breaks a shebang line.
-    if ($Fix -and -not $hadByteOrderMark -and (Test-ByteOrderMark -File $file)) {
-        $bytes = [System.IO.File]::ReadAllBytes($file)
-        [System.IO.File]::WriteAllBytes($file, $bytes[3..($bytes.Length - 1)])
+    if ($Fix) {
+        $fixSettings = $fileSettings.Clone()
+        $fixSettings['IncludeRules'] = $fixableRules
+        $null = Invoke-Analyzer -File $file -AnalyzerSettings $fixSettings -ApplyFix
+        # -Fix saves the file with a UTF-8 byte order mark, which breaks a shebang line.
+        if (-not $hadByteOrderMark -and (Test-ByteOrderMark -File $file)) {
+            $bytes = [System.IO.File]::ReadAllBytes($file)
+            [System.IO.File]::WriteAllBytes($file, $bytes[3..($bytes.Length - 1)])
+        }
     }
+    $findings = Invoke-Analyzer -File $file -AnalyzerSettings $fileSettings
+    $reported = @{}
     foreach ($finding in $findings) {
-        $report.Add(('{0}:{1}:{2}: {3} {4}: {5}' -f $name, $finding.Line, $finding.Column, $finding.Severity,
-                $finding.RuleName, $finding.Message))
         if ("$($finding.Severity)" -in $failingSeverities) {
             $failures++
+        }
+        $key = '{0}|{1}' -f $finding.RuleName, $finding.Message
+        if ($reported.ContainsKey($key)) {
+            $reported[$key].Add($finding.Line)
+            continue
+        }
+        $reported[$key] = [System.Collections.Generic.List[int]]::new()
+        $report.Add(('{0}:{1}:{2}: {3} {4}: {5}' -f $name, $finding.Line, $finding.Column, $finding.Severity,
+                $finding.RuleName, $finding.Message))
+        $reportIndex[$key] = $report.Count - 1
+    }
+    foreach ($key in $reported.Keys) {
+        $otherLines = $reported[$key]
+        if ($otherLines.Count -gt 0) {
+            $suffix = ' [{0} findings; also at lines {1}]' -f ($otherLines.Count + 1), ($otherLines -join ', ')
+            $report[$reportIndex[$key]] += $suffix
         }
     }
 }
