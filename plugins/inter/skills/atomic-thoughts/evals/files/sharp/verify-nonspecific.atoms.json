@@ -1,0 +1,51 @@
+{
+  "source": "The nightly export job has written an empty CSV every night since Tuesday's deploy. Find the cause and fix it.",
+  "contribution": "The cause of the empty export, the fix applied, and the row count of a dry run proving the fix.",
+  "groups": {
+    "Givens": "The regression is bounded to Tuesday's deploy.",
+    "Diagnosis": "The cause is identified from the deployed config.",
+    "Fix": "The config is corrected and proven by a dry run."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The nightly export job has written an empty CSV every night since Tuesday's deploy.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "S2",
+      "kind": "statement",
+      "text": "The export job exits zero and writes a header-only CSV when its source table is empty.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "text": "Which source table does the deployed export config name?",
+      "group": "Diagnosis",
+      "dependsOn": ["S1"],
+      "verify": "the table name read from the config revision currently deployed"
+    },
+    {
+      "id": "A1",
+      "kind": "action",
+      "text": "Point the export config at the populated production table in the config repository.",
+      "group": "Fix",
+      "dependsOn": ["Q1", "S2"],
+      "input": {"emptyTable": "<result_of_Q1>"},
+      "verify": "a dry run of the export job completes without error"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "Report the misconfigured table, the corrected revision, and the dry-run row count.",
+      "group": "Fix",
+      "dependsOn": ["A1", "Q1"]
+    }
+  ]
+}

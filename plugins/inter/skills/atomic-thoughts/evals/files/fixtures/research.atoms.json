@@ -1,0 +1,61 @@
+{
+  "source": "Why did the median load time of the checkout page double between the March and April releases?",
+  "contribution": "The pull request and the mechanism responsible for doubling the checkout page's median load time.",
+  "run": "research.20261013T101500Z",
+  "recorded_at": "2026-10-13",
+  "revision": 1,
+  "groups": {
+    "Givens": "The regression is bounded to one release.",
+    "Localization": "The phase of the page load and the candidate changes are narrowed independently.",
+    "Attribution": "One change is tied to the regression in the located phase."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The median checkout page load time was 1.2 seconds in the March release and 2.4 seconds in the April release.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "S2",
+      "kind": "statement",
+      "text": "The April release contained 14 merged pull requests.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "text": "Did the doubling occur in server response time or in client-side rendering?",
+      "group": "Localization",
+      "dependsOn": ["S1"],
+      "verify": "real-user timings split into time to first byte and DOM ready for both releases"
+    },
+    {
+      "id": "Q2",
+      "kind": "question",
+      "text": "Which of the 14 pull requests touched files the checkout page depends on?",
+      "group": "Localization",
+      "dependsOn": ["S2"],
+      "verify": "each pull request's changed-file list intersected with the checkout page's dependency graph"
+    },
+    {
+      "id": "Q3",
+      "kind": "question",
+      "text": "Which pull request among <result_of_Q2> accounts for the regression in the phase <result_of_Q1>?",
+      "group": "Attribution",
+      "dependsOn": ["Q1", "Q2"],
+      "verify": "reverting that pull request alone on a staging build restores the March timing"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "State the pull request that caused the doubling and the mechanism by which it did.",
+      "group": "Attribution",
+      "dependsOn": ["Q3", "S1"]
+    }
+  ]
+}

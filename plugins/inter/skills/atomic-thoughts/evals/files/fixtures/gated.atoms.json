@@ -1,0 +1,15 @@
+{
+  "source": "A plan whose unchosen branch has a non-gated child, and whose final joins both branches.",
+  "contribution": "The orphan is skipped with its branch; the join runs on the surviving branch.",
+  "run": "gated.20261013T101500Z",
+  "recorded_at": "2026-10-13",
+  "revision": 1,
+  "groups": {"Only": "Branch a runs A1; branch b runs A2 and its child A3; F1 joins both."},
+  "atoms": [
+    {"id": "D1", "kind": "decision", "text": "Which branch?", "group": "Only", "dependsOn": [], "options": ["a", "b"]},
+    {"id": "A1", "kind": "action", "text": "Take branch a.", "group": "Only", "dependsOn": ["D1"], "when": {"D1": "a"}, "verify": "a marker for a exists"},
+    {"id": "A2", "kind": "action", "text": "Take branch b.", "group": "Only", "dependsOn": ["D1"], "when": {"D1": "b"}, "verify": "a marker for b exists"},
+    {"id": "A3", "kind": "action", "text": "Finish branch b using <result_of_A2>.", "group": "Only", "dependsOn": ["A2"], "verify": "the b marker is finalized"},
+    {"id": "F1", "kind": "final", "text": "Report which branch ran.", "group": "Only", "dependsOn": ["A1", "A3"]}
+  ]
+}

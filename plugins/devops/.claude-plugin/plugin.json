@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "devops",
+  "displayName": "DevOps",
+  "version": "0.1.0",
+  "description": "Skills for DevOps: Terraform and OpenTofu modules, Ansible automation, multi-process containers with s6-overlay, audits for running more than one replica, and cookiecutter project templates",
+  "author": {
+    "name": "Andre Silva",
+    "email": "andreswebs@pm.me"
+  },
+  "homepage": "https://github.com/andreswebs/agent-plugins/tree/main/plugins/devops",
+  "repository": "https://github.com/andreswebs/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "devops",
+    "terraform",
+    "opentofu",
+    "ansible",
+    "containers",
+    "s6-overlay",
+    "high-availability",
+    "cookiecutter"
+  ]
+}

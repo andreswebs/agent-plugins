@@ -1,0 +1,7 @@
+WARN  top-level 'run' is missing; the graph has no identity outside this file
+WARN  top-level 'recorded_at' is missing
+WARN  top-level 'revision' is missing
+ERROR cycle among ['Q1', 'Q2']
+plan: 3 atoms {'final': 1, 'question': 2}, depth 0, width 0
+FAIL (1 errors)
+exit: 1

@@ -1,0 +1,15 @@
+RANK   SCORE     KW  PATH
+   1     229    2/2  @HAYSTACK@/projects/alpha/.local/plans/migration-rollback.md
+                1:# Migration rollback
+                3:The migration runs forward in one pass. A rollback is a second migration, not
+   2     227    2/2  @HAYSTACK@/projects/alpha/.local/plans/migration-notes.txt
+                1:Migration notes, kept as plain text.
+                3:The cutover window is the only part worth rehearsing.
+   3     204    2/2  @HAYSTACK@/projects/alpha/.local/refs/ignored-note.md
+                1:# Migration rollback
+                3:The migration runs forward in one pass. A rollback is a second migration, not
+   4     125    1/2  @HAYSTACK@/decoys/repeated-keyword.md
+                2:migration migration migration
+                3:migration migration migration
+   5     101    1/2  @HAYSTACK@/repo/kept.md
+                3:migration notes

@@ -1,0 +1,58 @@
+{
+  "source": "Deep Work, Shallow Days (essay)",
+  "contribution": "Fragmented schedules cost more than the interruptions themselves, so demanding work belongs in protected blocks.",
+  "run": "formulations.20261013T101500Z",
+  "recorded_at": "2026-10-13",
+  "revision": 1,
+  "groups": {
+    "Foundations": "Interruptions carry a recovery cost that fragmented schedules multiply.",
+    "Recommendations": "The essay derives a scheduling norm from the recovery cost."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "Cognitively demanding work requires sustained attention without task switching.",
+      "source": "Newport 2016",
+      "group": "Foundations",
+      "dependsOn": []
+    },
+    {
+      "id": "S2",
+      "kind": "statement",
+      "text": "Returning to an interrupted task takes about 23 minutes on average.",
+      "source": "Mark et al. 2008",
+      "group": "Foundations",
+      "dependsOn": []
+    },
+    {
+      "id": "S3",
+      "kind": "statement",
+      "text": "A fragmented schedule removes more effective time than the interruptions themselves consume.",
+      "group": "Foundations",
+      "dependsOn": ["S1", "S2"]
+    },
+    {
+      "id": "S4",
+      "kind": "statement",
+      "text": "The author's own log records 3_5 focus blocks a week, each tagged *deep_work*; raw data at https://example.org/log, export in `focus_log.csv`.",
+      "source": "author's prior work",
+      "group": "Foundations",
+      "dependsOn": []
+    },
+    {
+      "id": "N1",
+      "kind": "norm",
+      "text": "Maximize the output of knowledge work!",
+      "group": "Recommendations",
+      "dependsOn": []
+    },
+    {
+      "id": "N2",
+      "kind": "norm",
+      "text": "Schedule demanding work in uninterrupted blocks of at least ninety minutes!",
+      "group": "Recommendations",
+      "dependsOn": ["N1", "S3"]
+    }
+  ]
+}

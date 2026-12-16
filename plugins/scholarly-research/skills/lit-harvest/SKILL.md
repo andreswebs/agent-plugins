@@ -93,8 +93,6 @@ other 4xx. An OAI-PMH error arrives as HTTP 200 with an
 Attribution carried by the records: SciELO content is CC BY unless the
 article says otherwise, and no terms for automated access beyond that were
 found, so published outputs cite SciELO and the collection; SciELO
-Preprints records are CC BY 4.0; arXiv metadata is CC0, arXiv full text may
-be read but never re-served (link to the abstract page), and arXiv asks
-published work to carry "Thank you to arXiv for use of its open access
-interoperability." Author names in the records are personal data: keep
+Preprints records are CC BY 4.0; arXiv's terms are in
+[references/arxiv-terms.md](references/arxiv-terms.md). Author names in the records are personal data: keep
 them in the records file, not in a derived public list without need.

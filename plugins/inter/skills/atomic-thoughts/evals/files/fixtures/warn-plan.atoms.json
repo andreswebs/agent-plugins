@@ -1,0 +1,13 @@
+{
+  "source": "A structurally valid plan that trips every advisory check.",
+  "contribution": "One WARN line per advisory condition and exit 0.",
+  "groups": {"Only": "Every warning fires once."},
+  "atoms": [
+    {"id": "S1", "kind": "statement", "text": "A given with no source and no derivation.", "group": "Only", "dependsOn": []},
+    {"id": "Q1", "kind": "question", "text": "What is the value of the given?", "group": "Only", "dependsOn": ["S1"], "input": {"given": "<result_of_S1>"}, "verify": "a value is recorded"},
+    {"id": "D1", "kind": "decision", "text": "Which of three ways?", "group": "Only", "dependsOn": ["Q1"], "options": ["left", "right", "straight"]},
+    {"id": "A1", "kind": "action", "text": "Go left.", "group": "Only", "dependsOn": ["D1"], "when": {"D1": "left"}, "verify": "position is left"},
+    {"id": "A2", "kind": "action", "text": "Go right.", "group": "Only", "dependsOn": ["D1"], "when": {"D1": "right"}, "verify": "position is right"},
+    {"id": "F1", "kind": "final", "text": "Report the position.", "group": "Only", "dependsOn": ["A1"]}
+  ]
+}

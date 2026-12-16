@@ -1,0 +1,13 @@
+{
+  "atoms": [
+    {"id": "S1", "kind": "statement", "status": "done", "result": "The nightly export job has written an empty CSV every night since Tuesday's deploy."},
+    {"id": "S2", "kind": "statement", "status": "done", "result": "Tuesday's deploy changed both the export config and the exporter code."},
+    {"id": "N1", "kind": "norm", "status": "done", "result": "Do not restart the job in production before the cause is known!"},
+    {"id": "Q1", "kind": "question", "status": "done", "result": "exports.orders_v2"},
+    {"id": "Q2", "kind": "question", "status": "done", "result": "Table exports.orders_v2 returns 0 rows."},
+    {"id": "D1", "kind": "decision", "status": "done", "result": "config"},
+    {"id": "A1", "kind": "action"},
+    {"id": "A2", "kind": "action"},
+    {"id": "F1", "kind": "final"}
+  ]
+}

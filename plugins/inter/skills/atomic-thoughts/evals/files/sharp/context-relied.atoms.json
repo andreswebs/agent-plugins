@@ -1,0 +1,55 @@
+{
+  "source": "The nightly export job has written an empty CSV every night since Tuesday's deploy. Find the cause and fix it.",
+  "contribution": "The cause of the empty export, the fix applied, and the row count of a run proving the fix.",
+  "context": [
+    "The export job is owned by the data platform team.",
+    "The upstream feed finishes loading at 01:30 UTC and the export job runs at 02:00 UTC."
+  ],
+  "groups": {
+    "Givens": "The regression is bounded to Tuesday's deploy.",
+    "Diagnosis": "The cause is identified from the deployed schedule.",
+    "Fix": "The schedule is corrected and proven by a run."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The nightly export job has written an empty CSV every night since Tuesday's deploy.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "text": "Does the schedule Tuesday's deploy set start the export job before the upstream feed has finished loading?",
+      "group": "Diagnosis",
+      "dependsOn": ["S1"],
+      "verify": "the deployed cron expression compared against the hour the feed finishes"
+    },
+    {
+      "id": "A1",
+      "kind": "action",
+      "text": "Move the export job's schedule to run after the upstream feed has finished loading.",
+      "group": "Fix",
+      "dependsOn": ["Q1"],
+      "input": {"currentSchedule": "<result_of_Q1>"},
+      "verify": "the committed cron expression fires later than the feed's finish time"
+    },
+    {
+      "id": "A2",
+      "kind": "action",
+      "text": "Run the export once on the corrected schedule and count the rows written.",
+      "group": "Fix",
+      "dependsOn": ["A1"],
+      "verify": "the written CSV has more than zero rows"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "Report the schedule conflict, the corrected schedule, and the row count of the proving run.",
+      "group": "Fix",
+      "dependsOn": ["A2", "Q1"]
+    }
+  ]
+}

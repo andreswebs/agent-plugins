@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "dev",
+  "displayName": "Dev",
+  "version": "0.1.0",
+  "description": "Skills for software development: coding discipline, structural code search, architecture and interface design, test-driven development, legacy code, OpenAPI specs and QA test plans",
+  "author": {
+    "name": "Andre Silva",
+    "email": "andreswebs@pm.me"
+  },
+  "homepage": "https://github.com/andreswebs/agent-plugins/tree/main/plugins/dev",
+  "repository": "https://github.com/andreswebs/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "development",
+    "refactoring",
+    "architecture",
+    "testing",
+    "tdd",
+    "openapi",
+    "ast-grep",
+    "qa"
+  ]
+}

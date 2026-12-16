@@ -1,0 +1,40 @@
+{
+  "source": "The exporter stage identified as dropping every row must be repaired.",
+  "contribution": "The exporter's unit test suite passing on the repair branch.",
+  "groups": {
+    "Repair": "The stage is repaired and the unit suite is green."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The exporter stage that drops every row has been identified.",
+      "source": "situation",
+      "group": "Repair",
+      "dependsOn": []
+    },
+    {
+      "id": "A1",
+      "kind": "action",
+      "text": "Correct the identified stage on a repair branch.",
+      "group": "Repair",
+      "dependsOn": ["S1"],
+      "verify": "the branch diff touches only the identified stage"
+    },
+    {
+      "id": "A2",
+      "kind": "action",
+      "text": "Run the exporter's unit test suite on the repair branch.",
+      "group": "Repair",
+      "dependsOn": ["A1"],
+      "verify": "every unit test passes"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "Report the corrected stage and the unit suite result.",
+      "group": "Repair",
+      "dependsOn": ["A2"]
+    }
+  ]
+}

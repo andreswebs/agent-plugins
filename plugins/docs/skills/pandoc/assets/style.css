@@ -1,0 +1,67 @@
+/* The font is set on the root, not on body: @page margin boxes (running
+   headers and footers) inherit from the root element, never from body. */
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2em;
+  line-height: 1.6;
+}
+
+h1 { border-bottom: 2px solid #333; padding-bottom: 0.3em; }
+h2 { border-bottom: 1px solid #ccc; padding-bottom: 0.2em; margin-top: 1.5em; }
+h3 { margin-top: 1.2em; }
+
+/* Lists - critical for proper rendering */
+ul, ol { margin: 0.5em 0 0.5em 1.5em; padding-left: 1em; }
+ul { list-style-type: disc; }
+ol { list-style-type: decimal; }
+li { margin: 0.3em 0; }
+ul ul, ol ul { list-style-type: circle; margin: 0.2em 0 0.2em 1em; }
+ul ol, ol ol { margin: 0.2em 0 0.2em 1em; }
+ul ul ul, ol ul ul { list-style-type: square; }
+
+/* Tables */
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background-color: #f5f5f5; }
+
+/* Code. word-break matters in PDF output: HTML engines do not break long
+   unbreakable tokens (URLs, file paths) on their own, so they overflow the page
+   margin instead of wrapping. */
+code {
+  background-color: #f4f4f4;
+  padding: 2px 6px;
+  border-radius: 3px;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+pre { background-color: #f4f4f4; padding: 1em; overflow-x: auto; border-radius: 5px; }
+
+/* Images and inline SVG. Without max-width an HTML PDF engine renders at
+   intrinsic size and CROPS at the page margin rather than scaling, which is easy
+   to miss because the left edge of the figure still looks correct. */
+img, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 0.4rem;
+}
+
+/* Other */
+blockquote { border-left: 4px solid #ddd; margin: 1em 0; padding-left: 1em; color: #666; }
+
+/* Paper size for print / PDF engines (WeasyPrint, browser). A4 is the default;
+   change size to `letter` for US Letter. */
+@page {
+  size: A4;
+  margin: 18mm;
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #666; }
+}
+
+@media print {
+  body { max-width: none; }
+}

@@ -23,7 +23,7 @@ gave nothing.
 | `sets`            | every `setSpec` in the header                                                                           |
 | `title`           | the first `title` element in the metadata, whitespace collapsed                                         |
 | `doi`             | the first `10.`-prefixed DOI found in an `identifier` or `doi` element, lower-cased, bare               |
-| `date`            | the metadata's own date: `dc:date` (SciELO, SciELO Preprints posting date) or `created` (arXiv format) |
+| `date`            | the metadata's own date: `dc:date` (SciELO, SciELO Preprints posting date) or `created` (arXiv format, the latest version's date) |
 | `metadata_prefix` | the format harvested                                                                                    |
 | `page`            | the page number within the harvest                                                                      |
 | `ts`              | UTC time the page was parsed                                                                            |

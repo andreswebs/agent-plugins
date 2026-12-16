@@ -1,0 +1,43 @@
+{
+  "source": "Why did the median load time of the checkout page double between the March and April releases?",
+  "contribution": "The pull request and the mechanism responsible for doubling the checkout page's median load time.",
+  "groups": {
+    "Givens": "What the first wave established.",
+    "Attribution": "One change is tied to the regression."
+  },
+  "atoms": [
+    {
+      "id": "S3",
+      "kind": "statement",
+      "text": "The doubling is entirely in server response time: time to first byte rose from 0.9s to 2.1s while DOM ready held at 0.3s.",
+      "source": "contracted",
+      "group": "Givens",
+      "dependsOn": [],
+      "note": "contracted from Q1"
+    },
+    {
+      "id": "S4",
+      "kind": "statement",
+      "text": "Three of the 14 pull requests touch the checkout page's dependency graph: #812, #829 and #834.",
+      "source": "contracted",
+      "group": "Givens",
+      "dependsOn": [],
+      "note": "contracted from Q2"
+    },
+    {
+      "id": "Q3",
+      "kind": "question",
+      "text": "Why did the median load time of the checkout page double between the March and April releases?",
+      "group": "Attribution",
+      "dependsOn": ["S3", "S4"],
+      "verify": "the cause of the doubling is identified"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "State the pull request that caused the doubling and the mechanism by which it did.",
+      "group": "Attribution",
+      "dependsOn": ["Q3"]
+    }
+  ]
+}

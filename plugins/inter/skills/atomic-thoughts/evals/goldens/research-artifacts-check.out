@@ -1,0 +1,9 @@
+WARN  top-level 'run' is missing; the graph has no identity outside this file
+WARN  top-level 'recorded_at' is missing
+WARN  top-level 'revision' is missing
+WARN  A1 -> research-assemble.atoms.json: top-level 'run' is missing; the graph has no identity outside this file
+WARN  A1 -> research-assemble.atoms.json: top-level 'recorded_at' is missing
+WARN  A1 -> research-assemble.atoms.json: top-level 'revision' is missing
+plan: 4 atoms {'action': 1, 'final': 1, 'question': 1, 'statement': 1}, depth 4, width 1
+OK
+exit: 0

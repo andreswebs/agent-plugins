@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "meta-skills",
   "displayName": "Meta Skills",
-  "version": "0.1.0",
-  "description": "Skills for building, field-testing and recording agent skills, and for handing tasks over as reviewable runbooks",
+  "version": "0.2.0",
+  "description": "Skills for building, field-testing and recording agent skills, keeping a wiki of what is learned about them, and handing tasks over as reviewable runbooks",
   "author": {
     "name": "Andre Silva",
     "email": "andreswebs@pm.me"

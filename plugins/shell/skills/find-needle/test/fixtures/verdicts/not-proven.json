@@ -1,0 +1,90 @@
+{
+  "hunt": {
+    "id": "20260903T100000Z-app-py",
+    "type": "location",
+    "confirmed": null
+  },
+  "surfaces": [
+    {
+      "name": "filesystem",
+      "reachable": true,
+      "reason": null,
+      "plan": "probe",
+      "disposition": "searched"
+    },
+    {
+      "name": "shell-history",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "editor-history",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "transcript",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "git",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "backup",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "service:modal",
+      "reachable": false,
+      "reason": "remote control plane, not queried by design",
+      "plan": null,
+      "disposition": "unreachable"
+    }
+  ],
+  "runs": [
+    {
+      "run": "001",
+      "probe": "names",
+      "surface": "filesystem",
+      "exit": 0
+    },
+    {
+      "run": "900",
+      "probe": "content",
+      "surface": "filesystem",
+      "exit": 1,
+      "records": [
+        {
+          "type": "haystack",
+          "probe": "probe-content",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:00:00Z",
+          "roots": [
+            "/w"
+          ],
+          "extensions": [],
+          "newer_than": "",
+          "older_than": "",
+          "location_unrestricted": true,
+          "type_unrestricted": true,
+          "directories": 1,
+          "files": 12
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+#!/command/with-contenv sh
+# Daemons log to stderr, and a logger added later only reads stdout.
+exec 2>&1
+exec /usr/local/bin/myapp --foreground

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "mermaid",
+  "displayName": "Mermaid",
+  "version": "0.1.0",
+  "description": "Skills for Mermaid: writing diagrams as code, from flowcharts and sequence diagrams to C4 architecture",
+  "author": {
+    "name": "Andre Silva",
+    "email": "andreswebs@pm.me"
+  },
+  "homepage": "https://github.com/andreswebs/agent-plugins/tree/main/plugins/mermaid",
+  "repository": "https://github.com/andreswebs/agent-plugins",
+  "license": "MIT",
+  "keywords": ["mermaid", "diagrams", "diagrams-as-code", "architecture"]
+}

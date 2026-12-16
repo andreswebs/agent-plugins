@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "db",
+  "version": "0.1.0",
+  "description": "Skills for databases: designing and auditing PostgreSQL and MongoDB schemas, and converting between DBML and SQL",
+  "author": {
+    "name": "Andre Silva",
+    "email": "andreswebs@pm.me"
+  },
+  "homepage": "https://github.com/andreswebs/agent-plugins/tree/main/plugins/db",
+  "repository": "https://github.com/andreswebs/agent-plugins",
+  "license": "MIT",
+  "keywords": ["database", "schema-design", "postgresql", "mongodb", "sql", "dbml"]
+}

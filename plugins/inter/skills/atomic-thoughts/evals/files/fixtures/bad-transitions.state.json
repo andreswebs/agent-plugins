@@ -1,0 +1,9 @@
+{
+  "transitions": [
+    {"n": 2, "reason": "because I felt like it", "folded": ["Q1"], "retired": ["Q1"]},
+    "not an object"
+  ],
+  "atoms": [
+    {"id": "S1", "kind": "statement", "status": "done", "result": "A given."}
+  ]
+}

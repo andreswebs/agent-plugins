@@ -1,0 +1,2 @@
+RANK     KW  TYPE  PATH
+   1    1/1  dir   @HAYSTACK@/notes/agent-introspection

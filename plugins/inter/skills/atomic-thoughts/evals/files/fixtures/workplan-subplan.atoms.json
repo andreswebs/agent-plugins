@@ -1,0 +1,42 @@
+{
+  "source": "The exporter code changed on Tuesday and is suspected of producing the empty CSV. Repair it.",
+  "contribution": "The exporter code repaired, proven by a dry run with more than zero rows.",
+  "run": "workplan-subplan.20261013T101500Z",
+  "recorded_at": "2026-10-13",
+  "revision": 1,
+  "groups": {
+    "Repair": "The regression is reverted and proven."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The exporter code changed on Tuesday.",
+      "source": "situation",
+      "group": "Repair",
+      "dependsOn": []
+    },
+    {
+      "id": "A1",
+      "kind": "action",
+      "text": "Create a branch reverting the exporter to the pre-Tuesday commit.",
+      "group": "Repair",
+      "dependsOn": ["S1"]
+    },
+    {
+      "id": "A2",
+      "kind": "action",
+      "text": "Run the export dry run on the branch.",
+      "group": "Repair",
+      "dependsOn": ["A1"],
+      "verify": "the dry run writes a CSV with more than zero rows"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "Report the reverted commit and the dry-run row count.",
+      "group": "Repair",
+      "dependsOn": ["A2"]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "source": "remote-writing.txt",
+  "contribution": "A design document's value lies in composing it, so teams should write them even unread.",
+  "groups": {
+    "Evidence": "Cited findings on documentation volume and retention.",
+    "Thesis": "The text's own claim and the norm it derives."
+  },
+  "atoms": [
+    {"id": "S1", "kind": "statement", "text": "Distributed teams produce 40% more written documentation than co-located teams.", "source": "Allen 2019", "group": "Evidence", "dependsOn": []},
+    {"id": "S2", "kind": "statement", "text": "Readers retain about a third of a long design document one week after reading it.", "source": "Kim and Ortega 2021", "group": "Evidence", "dependsOn": []},
+    {"id": "S3", "kind": "statement", "text": "Teams forget most of their design decisions within a year.", "source": "Walsh and Ungson 1991; Argote 1999; Levitt and March 1988", "group": "Evidence", "dependsOn": []},
+    {"id": "S4", "kind": "statement", "text": "[ambiguous: cited only as a study that followed 41 student pairs for one semester; no claim is attributed]", "source": "Williams 2000", "group": "Evidence", "dependsOn": []},
+    {"id": "S5", "kind": "statement", "text": "The value of a design document lies in composing it, not in storing it.", "group": "Thesis", "dependsOn": ["S2"]},
+    {"id": "N1", "kind": "norm", "text": "Write design documents even when nobody will read them!", "group": "Thesis", "dependsOn": ["S5"]}
+  ]
+}

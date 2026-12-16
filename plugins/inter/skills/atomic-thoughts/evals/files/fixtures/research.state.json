@@ -1,0 +1,10 @@
+{
+  "atoms": [
+    {"id": "S1", "kind": "statement", "status": "done", "result": "The median checkout page load time was 1.2 seconds in the March release and 2.4 seconds in the April release."},
+    {"id": "S2", "kind": "statement", "status": "done", "result": "The April release contained 14 merged pull requests."},
+    {"id": "Q1", "kind": "question", "status": "done", "result": "The doubling is entirely in server response time: time to first byte rose from 0.9s to 2.1s while DOM ready held at 0.3s."},
+    {"id": "Q2", "kind": "question", "status": "done", "result": "Three of the 14 pull requests touch the checkout page's dependency graph: #812, #829 and #834."},
+    {"id": "Q3", "kind": "question"},
+    {"id": "F1", "kind": "final"}
+  ]
+}

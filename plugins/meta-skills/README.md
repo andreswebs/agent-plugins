@@ -1,8 +1,9 @@
 # meta-skills
 
 Skills for working on skills and on repeatable work: author and audit agent
-skills, field-test a skill on a real task, record a task while it is done so it
-can become a skill, and hand a task over as a runbook the user reviews and runs.
+skills, field-test a skill on a real task, keep a wiki of what is learned about
+skills, record a task while it is done so it can become a skill, and hand a task
+over as a runbook the user reviews and runs.
 
 ## Skills
 
@@ -10,6 +11,7 @@ can become a skill, and hand a task over as a runbook the user reviews and runs.
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------- |
 | `skill-builder`  | Reference for authoring, editing and auditing agent skills against the Agent Skills spec, with a validator script                    | `/meta-skills:skill-builder`  |
 | `skill-recorder` | Field-tests a skill on a real task and records what happened while it ran                                                            | `/meta-skills:skill-recorder` |
+| `skill-wiki`     | Keeps a project's learnings about its skills, each tied to evidence, and briefs an agent on them before it uses a skill              | `/meta-skills:skill-wiki`     |
 | `task-recorder`  | Records a task while it is done (phases, forks, pitfalls, user interventions, commands worth scripting) as a seed for a future skill | `/meta-skills:task-recorder`  |
 | `task-script`    | Hands a task over as one idempotent Bash runbook, dry run by default, for the user to review and run                                 | `/meta-skills:task-script`    |
 
@@ -30,6 +32,7 @@ export AGENT_ARTIFACTS_DIR="${HOME}/agentartifacts"
 
 - `skill-builder`: `uv`, to run `scripts/skill_ref.py` with its inline
   dependencies.
+- `skill-wiki`: `uv`, to run `scripts/wiki.py` with its inline dependencies.
 - `task-script`: Bash, plus `shellcheck` and `shfmt` to review the runbook it
   produces.
 - `task-recorder`: `jq`, to read the harness session transcripts it mines.

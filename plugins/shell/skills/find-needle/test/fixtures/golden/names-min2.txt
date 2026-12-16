@@ -1,0 +1,2 @@
+RANK     KW  TYPE  PATH
+   1    2/2  file  @HAYSTACK@/projects/alpha/.local/plans/migration-rollback.md

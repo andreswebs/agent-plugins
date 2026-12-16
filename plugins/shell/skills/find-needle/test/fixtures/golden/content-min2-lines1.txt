@@ -1,0 +1,3 @@
+RANK   SCORE     KW  PATH
+   1     356    3/3  @HAYSTACK@/projects/alpha/.local/plans/migration-rollback.md
+                1:# Migration rollback

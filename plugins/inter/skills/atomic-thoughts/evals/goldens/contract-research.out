@@ -1,0 +1,70 @@
+transition 1 (explicit): 6 atoms -> 5, folded ['Q1', 'Q2'], skipped [], blocked []
+{
+  "source": "Why did the median load time of the checkout page double between the March and April releases?",
+  "contribution": "The pull request and the mechanism responsible for doubling the checkout page's median load time.",
+  "run": "research.20261013T101500Z",
+  "recorded_at": "2026-10-14",
+  "revision": 2,
+  "retired": [
+    "Q1",
+    "Q2",
+    "S2"
+  ],
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The median checkout page load time was 1.2 seconds in the March release and 2.4 seconds in the April release.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "S3",
+      "kind": "statement",
+      "text": "The doubling is entirely in server response time: time to first byte rose from 0.9s to 2.1s while DOM ready held at 0.3s.",
+      "source": "contracted",
+      "group": "Localization",
+      "dependsOn": [],
+      "note": "contracted from Q1",
+      "contractedFrom": "Q1"
+    },
+    {
+      "id": "S4",
+      "kind": "statement",
+      "text": "Three of the 14 pull requests touch the checkout page's dependency graph: #812, #829 and #834.",
+      "source": "contracted",
+      "group": "Localization",
+      "dependsOn": [],
+      "note": "contracted from Q2",
+      "contractedFrom": "Q2"
+    },
+    {
+      "id": "Q3",
+      "kind": "question",
+      "text": "Which pull request among <result_of_S4> accounts for the regression in the phase <result_of_S3>?",
+      "group": "Attribution",
+      "dependsOn": [
+        "S3",
+        "S4"
+      ],
+      "verify": "reverting that pull request alone on a staging build restores the March timing"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "State the pull request that caused the doubling and the mechanism by which it did.",
+      "group": "Attribution",
+      "dependsOn": [
+        "Q3",
+        "S1"
+      ]
+    }
+  ],
+  "groups": {
+    "Givens": "The regression is bounded to one release.",
+    "Localization": "The phase of the page load and the candidate changes are narrowed independently.",
+    "Attribution": "One change is tied to the regression in the located phase."
+  }
+}
+exit: 0

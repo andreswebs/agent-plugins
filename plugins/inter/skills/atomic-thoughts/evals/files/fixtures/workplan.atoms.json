@@ -1,0 +1,94 @@
+{
+  "source": "The nightly export job has written an empty CSV every night since Tuesday's deploy, which changed both the export config and the exporter code. Find the cause and fix it.",
+  "contribution": "The cause of the empty export, the fix applied, and the row count of a dry run proving the fix.",
+  "run": "workplan.20261013T101500Z",
+  "recorded_at": "2026-10-13",
+  "revision": 1,
+  "context": [
+    "The job runs at 02:00 UTC.",
+    "If neither the config nor the code explains it, the upstream feed is the next suspect."
+  ],
+  "groups": {
+    "Givens": "The regression coincides with a deploy that touched two things.",
+    "Constraints": "Production stays untouched until the cause is known.",
+    "Diagnosis": "The cause is localized to config or code.",
+    "Fix": "The chosen branch is repaired and proven by a dry run."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The nightly export job has written an empty CSV every night since Tuesday's deploy.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "S2",
+      "kind": "statement",
+      "text": "Tuesday's deploy changed both the export config and the exporter code.",
+      "source": "situation",
+      "group": "Givens",
+      "refs": ["https://ci.example.com/deploys/412"],
+      "dependsOn": []
+    },
+    {
+      "id": "N1",
+      "kind": "norm",
+      "text": "Do not restart the job in production before the cause is known!",
+      "group": "Constraints",
+      "dependsOn": []
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "text": "Which table does Tuesday's export config name as its source?",
+      "group": "Diagnosis",
+      "refs": ["docs/export-runbook.md", "https://ci.example.com/deploys/412"],
+      "dependsOn": ["S2"],
+      "verify": "the table name appears in the deployed config file"
+    },
+    {
+      "id": "Q2",
+      "kind": "question",
+      "text": "Does the table <result_of_Q1> return rows when counted?",
+      "group": "Diagnosis",
+      "dependsOn": ["S1", "Q1"],
+      "verify": "a count query against the table returns a number"
+    },
+    {
+      "id": "D1",
+      "kind": "decision",
+      "text": "Is the cause the config or the code?",
+      "group": "Diagnosis",
+      "dependsOn": ["Q2"],
+      "options": ["config", "code"]
+    },
+    {
+      "id": "A1",
+      "kind": "action",
+      "text": "Replace the empty table in the export config with the populated production table.",
+      "group": "Fix",
+      "dependsOn": ["D1", "Q1", "N1"],
+      "when": {"D1": "config"},
+      "input": {"emptyTable": "<result_of_Q1>"},
+      "verify": "a dry run of the export writes a CSV with more than zero rows"
+    },
+    {
+      "id": "A2",
+      "kind": "action",
+      "text": "Repair the exporter code.",
+      "group": "Fix",
+      "dependsOn": ["D1", "N1"],
+      "when": {"D1": "code"},
+      "plan": "workplan-subplan.atoms.json"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "Report the cause, the fix applied, and the dry-run row count.",
+      "group": "Fix",
+      "dependsOn": ["A1", "A2"]
+    }
+  ]
+}

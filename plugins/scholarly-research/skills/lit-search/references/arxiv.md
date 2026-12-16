@@ -1,10 +1,8 @@
 # arXiv for searching
 
 Query API `https://export.arxiv.org/api/query`; no key, no registration.
-The terms set one rate limit for every arXiv host: one request every
-three seconds, one connection, counted across all your machines; a `403`
-means arXiv has blocked the client for crawling, so stop and do not
-retry. Answers are Atom 1.0 XML, never JSON. Expect 10 to 15 seconds of
+The pace, the meaning of a `403` and the reuse terms are in
+[arxiv-terms.md](arxiv-terms.md). Answers are Atom 1.0 XML, never JSON. Expect 10 to 15 seconds of
 latency and an occasional `503` HTML page after a long wait (the lab's
 first call took 46 s and returned 503; the retry succeeded): retry 5xx
 with a growing wait. A `200` can still be an error: an `<entry>` whose
@@ -115,12 +113,8 @@ echoes the canonicalised query. Keep the raw XML: it is the evidence.
 
 ## Duties
 
-Metadata is CC0. Full text is under arXiv's non-exclusive license: link
-to the abstract page, never re-serve a PDF. A published output carries
-the acknowledgement "Thank you to arXiv for use of its open access
-interoperability." The robots page asks clients to identify
-themselves; keep to the three-second pace and report a refusal rather
-than retrying.
+As [arxiv-terms.md](arxiv-terms.md) sets out. The robots page also asks
+clients to identify themselves.
 
 ## Verified
 

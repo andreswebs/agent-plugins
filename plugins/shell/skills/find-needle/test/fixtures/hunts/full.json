@@ -1,0 +1,277 @@
+{
+  "hunt": {
+    "id": "20260903T100000Z-app-py",
+    "type": "location",
+    "confirmed": {
+      "path": "/w/wip/app.py",
+      "run": "002",
+      "corrections": [
+        "it was never under notes/"
+      ]
+    },
+    "question": "where is the modal app.py",
+    "needles": [
+      "app",
+      "modal"
+    ],
+    "created": "2026-09-03T10:00:00Z",
+    "status": "closed",
+    "verdict": "FOUND",
+    "declared": {
+      "root": "/w",
+      "dirs": [],
+      "paths": [],
+      "extensions": [
+        "md"
+      ],
+      "all": true,
+      "declared_at": "2026-09-03T10:00:01Z"
+    }
+  },
+  "surfaces": [
+    {
+      "name": "filesystem",
+      "reachable": true,
+      "reason": null,
+      "plan": "probe",
+      "disposition": "searched"
+    },
+    {
+      "name": "shell-history",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "editor-history",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "transcript",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "git",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "backup",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "service:modal",
+      "reachable": false,
+      "reason": "remote control plane, not queried by design",
+      "plan": null,
+      "disposition": "unreachable"
+    }
+  ],
+  "verdict": {
+    "verdict": "FOUND",
+    "path": "/w/wip/app.py",
+    "facts_run": "002",
+    "corrections": [
+      "it was never under notes/"
+    ],
+    "statement": "the needle is at /w/wip/app.py, with its filesystem facts in run 002",
+    "id": "20260903T100000Z-app-py",
+    "decided_at": "2026-09-03T10:05:00Z"
+  },
+  "runs": [
+    {
+      "meta": {
+        "run": "001",
+        "probe": "names",
+        "surface": "filesystem",
+        "exit": 0,
+        "duration_seconds": 1,
+        "started": "2026-09-03T10:00:10Z",
+        "argv": [
+          "/s/probe-names.bash",
+          "--needle",
+          "app",
+          "--surface",
+          "filesystem",
+          "--format",
+          "jsonl"
+        ]
+      },
+      "records": [
+        {
+          "type": "haystack",
+          "probe": "probe-names",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:00:10Z",
+          "roots": [
+            "/w"
+          ],
+          "entries_considered": 12
+        },
+        {
+          "type": "hit",
+          "probe": "probe-names",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:00:11Z",
+          "path": "/w/wip/app.py",
+          "kind": "file",
+          "distinct": 1,
+          "of": 2,
+          "depth": 3,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "meta": {
+        "run": "002",
+        "probe": "stat",
+        "surface": "filesystem",
+        "exit": 0,
+        "duration_seconds": 2,
+        "started": "2026-09-03T10:04:00Z",
+        "argv": [
+          "/s/probe-stat.bash",
+          "/w/wip/app.py",
+          "--surface",
+          "filesystem",
+          "--format",
+          "jsonl"
+        ]
+      },
+      "records": [
+        {
+          "type": "haystack",
+          "probe": "probe-stat",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:04:00Z",
+          "roots": [
+            "/w"
+          ],
+          "entries_considered": 1
+        },
+        {
+          "type": "fact",
+          "probe": "probe-stat",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:04:01Z",
+          "path": "/w/wip/app.py",
+          "key": "inode",
+          "value": "96399629"
+        },
+        {
+          "type": "fact",
+          "probe": "probe-stat",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:04:01Z",
+          "path": "/w/wip/app.py",
+          "key": "nlink",
+          "value": "2"
+        },
+        {
+          "type": "fact",
+          "probe": "probe-stat",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:04:01Z",
+          "path": "/w/wip/app.py",
+          "key": "colinked_path",
+          "value": "/w/notes/modal/.assets/app.py"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "run": "003",
+        "probe": "witness",
+        "surface": "filesystem",
+        "exit": 0,
+        "duration_seconds": 0,
+        "started": "2026-09-03T10:04:40Z",
+        "argv": [
+          "/s/probe-witness.bash",
+          "/w/wip/app.py"
+        ]
+      },
+      "records": [
+        {
+          "type": "haystack",
+          "probe": "probe-witness",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:04:40Z"
+        },
+        {
+          "type": "inference",
+          "probe": "probe-witness",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:04:41Z",
+          "witness": "/w/wip/__pycache__/app.cpython-313.pyc",
+          "needle": "/w/wip/app.py",
+          "action": "app.py was imported by CPython 313 on this machine",
+          "confidence": "high",
+          "rests_on": [
+            {
+              "key": "mtime",
+              "path": "/w/wip/__pycache__/app.cpython-313.pyc",
+              "value": "2026-09-01T09:00:00Z"
+            },
+            {
+              "key": "inode",
+              "path": "/w/wip/app.py",
+              "value": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "journal": [
+    {
+      "ts": "2026-09-03T10:01:00Z",
+      "kind": "decision",
+      "text": "started with the names axis",
+      "run": null,
+      "surface": ""
+    },
+    {
+      "ts": "2026-09-03T10:03:00Z",
+      "kind": "fork",
+      "text": "widened to --all rather than adding a keyword",
+      "run": "001",
+      "surface": ""
+    },
+    {
+      "ts": "2026-09-03T10:04:30Z",
+      "kind": "observation",
+      "text": "two hits at identical scores",
+      "run": "002",
+      "surface": ""
+    }
+  ],
+  "hypotheses": [
+    {
+      "ts": "2026-09-03T10:06:00Z",
+      "claim": "the wip copy was made first and the notes copy hardlinked to it.",
+      "test": "the editor local history for the wip path predates the notes directory.",
+      "status": "open"
+    },
+    {
+      "ts": "2026-09-03T10:06:30Z",
+      "claim": "the file was written by a subagent rather than by hand.",
+      "test": "a Write tool_use in a subagents transcript names the path.",
+      "status": "confirmed"
+    }
+  ],
+  "dream": "/state/hunts/20260903T100000Z-app-py/dream.md"
+}

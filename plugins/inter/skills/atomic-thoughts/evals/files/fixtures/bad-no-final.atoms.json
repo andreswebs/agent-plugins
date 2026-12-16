@@ -1,0 +1,8 @@
+{
+  "source": "A plan with no sink.",
+  "contribution": "Never assembled.",
+  "atoms": [
+    {"id": "S1", "kind": "statement", "text": "A given.", "source": "situation", "group": "Only", "dependsOn": []},
+    {"id": "Q1", "kind": "question", "text": "What follows from the given?", "group": "Only", "dependsOn": ["S1"], "verify": "n/a"}
+  ]
+}

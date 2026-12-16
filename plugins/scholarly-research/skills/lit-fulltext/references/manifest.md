@@ -84,7 +84,7 @@ Field rules:
   For a PDF, the language of its title page counts as read, so a
   translated edition carries its own language, not the record's.
 - `reuse` is `license` when a license was stated, `read-only` when none
-  was or the copy reserves its rights (`license: null`), and `link-only` for an arXiv copy. It describes
+  was or the copy reserves its rights (`license: null`), and `link-only` for an arXiv copy without a Creative Commons license. It describes
   the copy kept; a copy is kept whatever its value.
 - `pdf_type`, `confidence`, `pages_needing_ocr` and `encoding_broken`
   are the classifier's output for a saved PDF: `pdf_type` is `text`,

@@ -1,0 +1,10 @@
+{
+  "source": "Delegate to a sub-plan that claims this plan's run.",
+  "contribution": "The sub-plan's result.",
+  "run": "workplan-subplan.20261013T101500Z",
+  "recorded_at": "2026-10-13",
+  "atoms": [
+    {"id": "A1", "kind": "action", "text": "Carry out the sub-plan.", "group": "G", "dependsOn": [], "plan": "workplan-subplan.atoms.json"},
+    {"id": "F1", "kind": "final", "text": "Deliver the sub-plan's result.", "group": "G", "dependsOn": ["A1"]}
+  ]
+}

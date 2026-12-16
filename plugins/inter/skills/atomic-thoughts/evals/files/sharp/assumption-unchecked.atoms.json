@@ -1,0 +1,59 @@
+{
+  "source": "The nightly export job has written an empty CSV every night since Tuesday's deploy. Fix it and prove the fix on staging before it reaches production.",
+  "contribution": "The cause of the empty export, the fix applied, and the staging row count that proves it.",
+  "groups": {
+    "Givens": "What the plan takes as known before it starts.",
+    "Diagnosis": "The cause is identified from the deployed config.",
+    "Fix": "The config is corrected and proven on staging."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The nightly export job has written an empty CSV every night since Tuesday's deploy.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "S2",
+      "kind": "statement",
+      "text": "The staging database holds the same tables, with the same population, as production.",
+      "source": "assumption",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "text": "Which source table does the deployed export config name?",
+      "group": "Diagnosis",
+      "dependsOn": ["S1"],
+      "verify": "the table name read from the config revision currently deployed"
+    },
+    {
+      "id": "A1",
+      "kind": "action",
+      "text": "Point the export config at the populated production table in the config repository.",
+      "group": "Fix",
+      "dependsOn": ["Q1"],
+      "input": {"emptyTable": "<result_of_Q1>"},
+      "verify": "the committed config names the production table instead of <result_of_Q1>"
+    },
+    {
+      "id": "A2",
+      "kind": "action",
+      "text": "Run the export against staging on the corrected revision and count the rows written.",
+      "group": "Fix",
+      "dependsOn": ["A1", "S2"],
+      "verify": "the staging CSV has more than zero rows"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "Report the misconfigured table, the corrected revision, and the staging row count.",
+      "group": "Fix",
+      "dependsOn": ["A2", "Q1"]
+    }
+  ]
+}

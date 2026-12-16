@@ -116,11 +116,10 @@ one the user named, else PDF, then XML, then HTML. For each candidate:
    or a body that fails the byte check ends that candidate: record its
    status and note under `tried` and move to the next. The copy kept is
    the one the source served to a plain client.
-5. When the final host is `arxiv.org` or `export.arxiv.org`, the file is
-   read for research and linked by its abstract page, never copied into
-   a published output; the manifest carries `reuse: "link-only"` and any
-   output drawing on it carries "Thank you to arXiv for use of its open
-   access interoperability."
+5. When the final host is `arxiv.org` or `export.arxiv.org`,
+   [references/arxiv-terms.md](references/arxiv-terms.md) governs it: the
+   manifest carries `reuse: "link-only"`, or `license` when the paper's
+   Creative Commons license was read.
 
 ## A source that times out in a batch
 
@@ -342,6 +341,6 @@ email it was requested under; OpenAlex is CC0; SciELO content is CC BY
 unless the article's own license line says otherwise; Europe PMC JATS
 carries the record's `license` unless the file's `permissions` state
 another; a CORE copy is reached through its API
-only, never from its file servers; arXiv full text is linked, not
-re-served. The `license` field is what any later reuse rests on, and
+only, never from its file servers; arXiv full text follows
+references/arxiv-terms.md. The `license` field is what any later reuse rests on, and
 `null` means none was stated.

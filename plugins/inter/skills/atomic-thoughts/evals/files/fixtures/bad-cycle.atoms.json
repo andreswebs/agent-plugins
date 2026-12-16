@@ -1,0 +1,9 @@
+{
+  "source": "A plan whose questions depend on each other.",
+  "contribution": "Never reached.",
+  "atoms": [
+    {"id": "Q1", "kind": "question", "text": "What does Q2 imply?", "group": "Loop", "dependsOn": ["Q2"], "verify": "n/a"},
+    {"id": "Q2", "kind": "question", "text": "What does Q1 imply?", "group": "Loop", "dependsOn": ["Q1"], "verify": "n/a"},
+    {"id": "F1", "kind": "final", "text": "Assemble the answer.", "group": "Loop", "dependsOn": ["Q1"]}
+  ]
+}

@@ -1,0 +1,4 @@
+#!/command/with-contenv sh
+# Daemons log to stderr, and the pipeline only carries stdout.
+exec 2>&1
+exec /usr/local/bin/myapp --foreground

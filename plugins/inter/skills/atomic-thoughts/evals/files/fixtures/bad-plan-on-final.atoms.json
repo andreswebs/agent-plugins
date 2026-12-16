@@ -1,0 +1,14 @@
+{
+  "source": "Why did the median load time of the checkout page double between the March and April releases? Deliver the answer as a report with a timing table.",
+  "contribution": "A regression report naming the pull request and the mechanism, with a timing table.",
+  "groups": {
+    "Givens": "The regression is bounded to one release.",
+    "Attribution": "One change is tied to the regression.",
+    "Delivery": "The answer is built into its artifacts."
+  },
+  "atoms": [
+    {"id": "S1", "kind": "statement", "text": "The median checkout page load time was 1.2 seconds in the March release and 2.4 seconds in the April release.", "source": "situation", "group": "Givens", "dependsOn": []},
+    {"id": "Q1", "kind": "question", "text": "Which pull request in the April release accounts for the doubling, and by what mechanism?", "group": "Attribution", "dependsOn": ["S1"], "verify": "reverting that pull request alone on a staging build restores the March timing"},
+    {"id": "F1", "kind": "final", "text": "Build the report and the timing table from the attribution.", "group": "Delivery", "dependsOn": ["Q1"], "plan": "research-assemble.atoms.json"}
+  ]
+}

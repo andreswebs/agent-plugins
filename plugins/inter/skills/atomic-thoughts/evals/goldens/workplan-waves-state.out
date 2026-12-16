@@ -1,0 +1,9 @@
+wave 1:
+  A1 (action): Replace the empty table in the export config with the populated production table.
+wave 2:
+  F1 (final): Report the cause, the fix applied, and the dry-run row count.
+done: ['D1', 'N1', 'Q1', 'Q2', 'S1', 'S2']
+skipped: ['A2']
+failed: []
+blocked: []
+exit: 0

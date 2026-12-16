@@ -1,0 +1,2 @@
+ERROR A1: --cite-file and --quote go together
+exit: 1

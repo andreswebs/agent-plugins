@@ -1,0 +1,4 @@
+WARN  A2 -> workplan-subplan.atoms.json: A1: action without 'verify'
+plan: 9 atoms {'action': 2, 'decision': 1, 'final': 1, 'norm': 1, 'question': 2, 'statement': 2}, depth 6, width 3
+OK
+exit: 0

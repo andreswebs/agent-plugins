@@ -1,0 +1,9 @@
+wave 1:
+  A1 (action): Take branch a.
+wave 2:
+  F1 (final): Report which branch ran.
+done: ['D1']
+skipped: ['A2', 'A3']
+failed: []
+blocked: []
+exit: 0

@@ -1,0 +1,2 @@
+ERROR D1: result 'The cause is the config.' is not one of its options ['config', 'code']; a decision records the bare label
+exit: 1

@@ -1,0 +1,42 @@
+{
+  "source": "Why is the mobile app's crash rate up since the 7.2 release?",
+  "contribution": "The defect introduced in the 7.2 release that raised the mobile crash rate.",
+  "groups": {
+    "Givens": "The rise is bounded to the 7.2 release.",
+    "Localization": "The crashing code path is localized.",
+    "Attribution": "One commit is tied to the defect."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The mobile app's crash rate rose from 0.8% to 2.1% after the 7.2 release.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "text": "Which code path do the new crashes cluster in?",
+      "group": "Localization",
+      "dependsOn": ["S1"],
+      "verify": "crash telemetry grouped by stack trace shows one dominant path absent from 7.1"
+    },
+    {
+      "id": "Q2",
+      "kind": "question",
+      "text": "Which of the 7.2 commits introduced the crashing code path Q1 identified?",
+      "group": "Attribution",
+      "dependsOn": [],
+      "verify": "reverting that commit alone on a release build removes the dominant crash path from telemetry"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "State the commit that introduced the defect and the mechanism by which it raises the crash rate.",
+      "group": "Attribution",
+      "dependsOn": ["Q1", "Q2", "S1"]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+WARN  top-level 'revision' is missing
+WARN  A1 -> workplan-subplan.atoms.json: A1: action without 'verify'
+ERROR A1: sub-plan workplan-subplan.atoms.json shares the run 'workplan-subplan.20261013T101500Z'; a sub-plan names its own run
+plan: 2 atoms {'action': 1, 'final': 1}, depth 2, width 1
+FAIL (1 errors)
+exit: 1

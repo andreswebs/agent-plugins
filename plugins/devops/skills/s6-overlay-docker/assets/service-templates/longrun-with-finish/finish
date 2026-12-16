@@ -1,0 +1,10 @@
+#!/bin/sh
+# s6-supervise passes the exit code as $1, or 256 when a signal killed the
+# daemon, with the signal number as $2.
+if [ "$1" = "256" ]; then
+    code=$((128 + $2))
+else
+    code="$1"
+fi
+echo "${code}" >/run/s6-linux-init-container-results/exitcode
+exec /run/s6/basedir/bin/halt

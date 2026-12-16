@@ -1,0 +1,51 @@
+{
+  "source": "The nightly export job has written an empty CSV every night since Tuesday's deploy, which changed the exporter code. Find the cause, fix it, and prove the fix with a row count.",
+  "contribution": "The cause of the empty export, the fix applied, and the row count of a dry run proving the fix.",
+  "groups": {
+    "Givens": "The regression is bounded to Tuesday's exporter change.",
+    "Diagnosis": "The failing stage of the exporter is identified.",
+    "Fix": "The exporter is repaired and proven by a dry run."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The nightly export job has written an empty CSV every night since Tuesday's deploy.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "S2",
+      "kind": "statement",
+      "text": "Tuesday's deploy changed the exporter code and nothing else.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "text": "At which stage does the exporter drop every row: the query, the filter, or the writer?",
+      "group": "Diagnosis",
+      "dependsOn": ["S1", "S2"],
+      "verify": "row counts logged at each of the three stages on one run"
+    },
+    {
+      "id": "A1",
+      "kind": "action",
+      "text": "Repair the exporter stage that drops the rows.",
+      "group": "Fix",
+      "dependsOn": ["Q1"],
+      "input": {"stage": "<result_of_Q1>"},
+      "plan": "subplan-mismatch-sub.atoms.json"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "Report the failing stage, the repair applied, and the dry-run row count.",
+      "group": "Fix",
+      "dependsOn": ["A1", "Q1"]
+    }
+  ]
+}

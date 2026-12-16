@@ -3,17 +3,19 @@
 Skills for the command line: write and review defensive Bash scripts and BATS
 tests, write portable POSIX sh scripts verified under dash and busybox ash,
 query and reshape JSON with jq, test CLI programs with shelltestrunner,
-and do engineering arithmetic and estimation with bc.
+do engineering arithmetic and estimation with bc, and hunt down files you wrote
+but cannot locate.
 
 ## Skills
 
-| Skill       | What it does                                                                                                                                   | Claude Code        |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| `bash`      | Conventions and defensive patterns for Bash scripts, shell libraries and BATS tests, with a triage gate for which features a script has earned | `/shell:bash`      |
-| `posix`     | Conventions and defensive patterns for portable POSIX sh scripts, with dash and busybox ash as the baseline and a verify script that runs each file under both | `/shell:posix`     |
-| `jq`        | The jq CLI and language for querying, filtering, transforming and building JSON and JSON Lines                                                 | `/shell:jq`        |
-| `shelltest` | Writes shelltestrunner `.test` files for command-line programs                                                                                 | `/shell:shelltest` |
-| `math`      | Calculations with bc, Fermi estimation, capacity planning and SRE math such as percentiles, Little's Law and error budgets                     | `/shell:math`      |
+| Skill         | What it does                                                                                                                                                   | Claude Code          |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| `bash`        | Conventions and defensive patterns for Bash scripts, shell libraries and BATS tests, with a triage gate for which features a script has earned                 | `/shell:bash`        |
+| `posix`       | Conventions and defensive patterns for portable POSIX sh scripts, with dash and busybox ash as the baseline and a verify script that runs each file under both | `/shell:posix`       |
+| `jq`          | The jq CLI and language for querying, filtering, transforming and building JSON and JSON Lines                                                                 | `/shell:jq`          |
+| `shelltest`   | Writes shelltestrunner `.test` files for command-line programs                                                                                                 | `/shell:shelltest`   |
+| `math`        | Calculations with bc, Fermi estimation, capacity planning and SRE math such as percentiles, Little's Law and error budgets                                     | `/shell:math`        |
+| `find-needle` | Hunts down a file you wrote but cannot locate, from a half-remembered name or topic, and states which places were searched                                     | `/shell:find-needle` |
 
 Every skill also loads on its own when a request matches its description.
 
@@ -27,6 +29,8 @@ Every skill also loads on its own when a request matches its description.
 - `jq`: `jq`.
 - `shelltest`: `shelltestrunner`.
 - `math`: `bc`.
+- `find-needle`: Bash 4.4 or later, `fd`, `rg` and `jq` 1.7 or later. It keeps a
+  record of each hunt under `XDG_STATE_HOME`, or `~/.local/state` when unset.
 
 ## Compatibility
 

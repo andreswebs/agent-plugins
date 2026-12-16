@@ -1,0 +1,85 @@
+transition 1 (blocked): 9 atoms -> 6, folded ['Q1', 'Q2', 'D1'], skipped ['A2'], blocked ['A1', 'F1']
+{
+  "source": "The nightly export job has written an empty CSV every night since Tuesday's deploy, which changed both the export config and the exporter code. Find the cause and fix it.",
+  "contribution": "The cause of the empty export, the fix applied, and the row count of a dry run proving the fix.",
+  "run": "workplan.20261013T101500Z",
+  "recorded_at": "2026-10-14",
+  "revision": 2,
+  "retired": [
+    "A1",
+    "A2",
+    "D1",
+    "F1",
+    "Q1",
+    "Q2"
+  ],
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The nightly export job has written an empty CSV every night since Tuesday's deploy.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "S2",
+      "kind": "statement",
+      "text": "Tuesday's deploy changed both the export config and the exporter code.",
+      "source": "situation",
+      "group": "Givens",
+      "refs": [
+        "https://ci.example.com/deploys/412"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "N1",
+      "kind": "norm",
+      "text": "Do not restart the job in production before the cause is known!",
+      "group": "Constraints",
+      "dependsOn": []
+    },
+    {
+      "id": "S3",
+      "kind": "statement",
+      "text": "exports.orders_v2",
+      "source": "contracted",
+      "group": "Diagnosis",
+      "dependsOn": [],
+      "note": "contracted from Q1",
+      "contractedFrom": "Q1"
+    },
+    {
+      "id": "S4",
+      "kind": "statement",
+      "text": "Table exports.orders_v2 returns 0 rows.",
+      "source": "contracted",
+      "group": "Diagnosis",
+      "dependsOn": [],
+      "note": "contracted from Q2",
+      "contractedFrom": "Q2"
+    },
+    {
+      "id": "S5",
+      "kind": "statement",
+      "text": "config",
+      "source": "contracted",
+      "group": "Diagnosis",
+      "dependsOn": [],
+      "note": "contracted from D1",
+      "contractedFrom": "D1"
+    }
+  ],
+  "context": [
+    "The job runs at 02:00 UTC.",
+    "If neither the config nor the code explains it, the upstream feed is the next suspect."
+  ],
+  "groups": {
+    "Givens": "The regression coincides with a deploy that touched two things.",
+    "Constraints": "Production stays untouched until the cause is known.",
+    "Diagnosis": "The cause is localized to config or code.",
+    "Fix": "The chosen branch is repaired and proven by a dry run."
+  }
+}
+exit: 0

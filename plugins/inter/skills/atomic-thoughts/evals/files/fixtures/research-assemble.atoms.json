@@ -1,0 +1,13 @@
+{
+  "source": "The attribution of the checkout regression is known. Build the artifacts the answer is delivered as.",
+  "contribution": "A regression report and a timing table, both written and linked from the report.",
+  "groups": {
+    "Build": "The two artifacts exist and the report links the table."
+  },
+  "atoms": [
+    {"id": "S1", "kind": "statement", "text": "The culprit pull request and its mechanism are recorded in the parent plan's state file.", "source": "situation", "group": "Build", "dependsOn": []},
+    {"id": "A1", "kind": "action", "text": "Write the timing table comparing March and April per load phase.", "group": "Build", "dependsOn": ["S1"], "input": {"file": "timings.md"}, "verify": "timings.md exists with one row per load phase and both releases"},
+    {"id": "A2", "kind": "action", "text": "Write the regression report naming the pull request and the mechanism, linking the timing table.", "group": "Build", "dependsOn": ["S1", "A1"], "input": {"file": "report.md"}, "verify": "report.md exists, names the pull request, and links timings.md"},
+    {"id": "F1", "kind": "final", "text": "Report the two artifact paths.", "group": "Build", "dependsOn": ["A2"]}
+  ]
+}

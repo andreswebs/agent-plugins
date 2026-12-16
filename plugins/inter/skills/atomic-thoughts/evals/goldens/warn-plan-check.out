@@ -1,0 +1,11 @@
+WARN  top-level 'run' is missing; the graph has no identity outside this file
+WARN  top-level 'recorded_at' is missing
+WARN  top-level 'revision' is missing
+WARN  S1: statement with neither 'source' nor dependencies; expected one of ['assumption', 'situation'] or a citation
+WARN  Q1: 'input' on a question; only actions take inputs
+WARN  A2: dead atom, nothing on the path to F1 uses it
+WARN  F1: unreachable when D1 = 'right'
+WARN  D1: option 'straight' has no gated dependent
+plan: 6 atoms {'action': 2, 'decision': 1, 'final': 1, 'question': 1, 'statement': 1}, depth 5, width 2
+OK
+exit: 0

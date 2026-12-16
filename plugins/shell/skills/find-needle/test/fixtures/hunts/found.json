@@ -1,0 +1,195 @@
+{
+  "hunt": {
+    "id": "20260903T100000Z-app-py",
+    "type": "location",
+    "confirmed": {
+      "path": "/w/wip/app.py",
+      "run": "002",
+      "corrections": [
+        "it was never under notes/"
+      ]
+    },
+    "question": "where is the modal app.py",
+    "needles": [
+      "app",
+      "modal"
+    ],
+    "created": "2026-09-03T10:00:00Z",
+    "status": "closed",
+    "verdict": "FOUND",
+    "declared": {
+      "root": "/w",
+      "dirs": [],
+      "paths": [],
+      "extensions": [
+        "md"
+      ],
+      "all": true,
+      "declared_at": "2026-09-03T10:00:01Z"
+    }
+  },
+  "surfaces": [
+    {
+      "name": "filesystem",
+      "reachable": true,
+      "reason": null,
+      "plan": "probe",
+      "disposition": "searched"
+    },
+    {
+      "name": "shell-history",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "editor-history",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "transcript",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "git",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "backup",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "service:modal",
+      "reachable": false,
+      "reason": "remote control plane, not queried by design",
+      "plan": null,
+      "disposition": "unreachable"
+    }
+  ],
+  "verdict": {
+    "verdict": "FOUND",
+    "path": "/w/wip/app.py",
+    "facts_run": "002",
+    "corrections": [
+      "it was never under notes/"
+    ],
+    "statement": "the needle is at /w/wip/app.py, with its filesystem facts in run 002",
+    "id": "20260903T100000Z-app-py",
+    "decided_at": "2026-09-03T10:05:00Z"
+  },
+  "runs": [
+    {
+      "meta": {
+        "run": "001",
+        "probe": "names",
+        "surface": "filesystem",
+        "exit": 0,
+        "duration_seconds": 1,
+        "started": "2026-09-03T10:00:10Z",
+        "argv": [
+          "/s/probe-names.bash",
+          "--needle",
+          "app",
+          "--surface",
+          "filesystem",
+          "--format",
+          "jsonl"
+        ]
+      },
+      "records": [
+        {
+          "type": "haystack",
+          "probe": "probe-names",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:00:10Z",
+          "roots": [
+            "/w"
+          ],
+          "entries_considered": 12
+        },
+        {
+          "type": "hit",
+          "probe": "probe-names",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:00:11Z",
+          "path": "/w/wip/app.py",
+          "kind": "file",
+          "distinct": 1,
+          "of": 2,
+          "depth": 3,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "meta": {
+        "run": "002",
+        "probe": "stat",
+        "surface": "filesystem",
+        "exit": 0,
+        "duration_seconds": 2,
+        "started": "2026-09-03T10:04:00Z",
+        "argv": [
+          "/s/probe-stat.bash",
+          "/w/wip/app.py",
+          "--surface",
+          "filesystem",
+          "--format",
+          "jsonl"
+        ]
+      },
+      "records": [
+        {
+          "type": "haystack",
+          "probe": "probe-stat",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:04:00Z",
+          "roots": [
+            "/w"
+          ],
+          "entries_considered": 1
+        },
+        {
+          "type": "fact",
+          "probe": "probe-stat",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:04:01Z",
+          "path": "/w/wip/app.py",
+          "key": "inode",
+          "value": "96399629"
+        },
+        {
+          "type": "fact",
+          "probe": "probe-stat",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:04:01Z",
+          "path": "/w/wip/app.py",
+          "key": "nlink",
+          "value": "2"
+        },
+        {
+          "type": "fact",
+          "probe": "probe-stat",
+          "surface": "filesystem",
+          "ts": "2026-09-03T10:04:01Z",
+          "path": "/w/wip/app.py",
+          "key": "colinked_path",
+          "value": "/w/notes/modal/.assets/app.py"
+        }
+      ]
+    }
+  ]
+}

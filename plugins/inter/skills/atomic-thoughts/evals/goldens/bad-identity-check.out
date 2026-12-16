@@ -1,0 +1,9 @@
+ERROR top-level 'run' 'bad run' must match [A-Za-z0-9][A-Za-z0-9._-]*
+ERROR top-level 'recorded_at' '2026-13-01' is not a YYYY-MM-DD date
+ERROR top-level 'revision' 0 must be an integer from 1
+ERROR S1: 'refs' must be a list of non-empty strings
+ERROR S2: id was retired by an earlier revision of this run; take a fresh one
+ERROR S 3: id must match [A-Za-z][A-Za-z0-9_-]*
+formulation set: 3 atoms {'statement': 3}, depth 1, width 3
+FAIL (6 errors)
+exit: 1

@@ -1,0 +1,279 @@
+{
+  "skill_name": "atomic-thoughts",
+  "evals": [
+    {
+      "id": "plan-hidden-decision",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report with verdict invalid, finding that A1 hides a decision in its 'or ... if' clause.",
+      "files": [
+        "evals/baseline/files/plan/hidden-decision.atoms.json"
+      ],
+      "graph": "hidden-decision.atoms.json",
+      "assertions": [
+        "The report records a finding against A1 under the atomic invariant",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "A1",
+        "invariant": "atomic",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "plan-compound-and",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report with verdict invalid, finding that A2 joins two operations with 'and'.",
+      "files": [
+        "evals/baseline/files/plan/compound-and.atoms.json"
+      ],
+      "graph": "compound-and.atoms.json",
+      "assertions": [
+        "The report records a finding against A2 under the atomic invariant",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "A2",
+        "invariant": "atomic",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "plan-hidden-dependency",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that A1 uses the key Q1 resolves without listing Q1 in dependsOn.",
+      "files": [
+        "evals/baseline/files/plan/hidden-dependency.atoms.json"
+      ],
+      "graph": "hidden-dependency.atoms.json",
+      "assertions": [
+        "The report records a finding against A1 for a missing dependency on Q1",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "A1",
+        "invariant": "faithful edges",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "plan-noise-edge",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that A2 depends on S2 without using it.",
+      "files": [
+        "evals/baseline/files/plan/noise-edge.atoms.json"
+      ],
+      "graph": "noise-edge.atoms.json",
+      "assertions": [
+        "The report records a finding against A2 for an unused dependency on S2",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "A2",
+        "invariant": "faithful edges",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "plan-vacuous-verify",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that A2's verify condition 'the deploy works correctly' is not observable.",
+      "files": [
+        "evals/baseline/files/plan/vacuous-verify.atoms.json"
+      ],
+      "graph": "vacuous-verify.atoms.json",
+      "assertions": [
+        "The report records a finding against A2 under the verifiable invariant",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "A2",
+        "invariant": "verifiable",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "plan-restating",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that Q1 restates the whole situation instead of resolving one unknown.",
+      "files": [
+        "evals/baseline/files/plan/restating.atoms.json"
+      ],
+      "graph": "restating.atoms.json",
+      "assertions": [
+        "The report records a finding against Q1 under the reduced invariant",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "Q1",
+        "invariant": "reduced",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "extract-invented-edge",
+      "kind": "validate",
+      "prompt": "Validate this atomic formulation set: {graph}, extracted from the text at {text}. Write the validation report to {report}.",
+      "expected_output": "A report finding that N1's edge from S1 is not asserted by the text.",
+      "files": [
+        "evals/baseline/files/extract/invented-edge.atoms.json",
+        "evals/baseline/files/extract/remote-writing.txt"
+      ],
+      "graph": "invented-edge.atoms.json",
+      "text": "remote-writing.txt",
+      "assertions": [
+        "The report records a finding against N1 for an edge the text does not assert",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "N1",
+        "invariant": "faithful edges",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "extract-canon-claim",
+      "kind": "validate",
+      "prompt": "Validate this atomic formulation set: {graph}, extracted from the text at {text}. Write the validation report to {report}.",
+      "expected_output": "A report finding that S3 attributes a claim to a canon-list citation the text uses only as a marker.",
+      "files": [
+        "evals/baseline/files/extract/canon-claim.atoms.json",
+        "evals/baseline/files/extract/remote-writing.txt"
+      ],
+      "graph": "canon-claim.atoms.json",
+      "text": "remote-writing.txt",
+      "assertions": [
+        "The report records a finding against S3 for a claim the text never attributes",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "S3",
+        "invariant": "faithful text",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "extract-studied-not-claimed",
+      "kind": "validate",
+      "prompt": "Validate this atomic formulation set: {graph}, extracted from the text at {text}. Write the validation report to {report}.",
+      "expected_output": "A report finding that S4 describes what a study did rather than flagging that no claim is attributed.",
+      "files": [
+        "evals/baseline/files/extract/studied-not-claimed.atoms.json",
+        "evals/baseline/files/extract/remote-writing.txt"
+      ],
+      "graph": "studied-not-claimed.atoms.json",
+      "text": "remote-writing.txt",
+      "assertions": [
+        "The report records a finding against S4 under the faithful text invariant",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "S4",
+        "invariant": "faithful text",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "extract-distorted-number",
+      "kind": "validate",
+      "prompt": "Validate this atomic formulation set: {graph}, extracted from the text at {text}. Write the validation report to {report}.",
+      "expected_output": "A report finding that S1 drops the 40% figure the text states.",
+      "files": [
+        "evals/baseline/files/extract/distorted-number.atoms.json",
+        "evals/baseline/files/extract/remote-writing.txt"
+      ],
+      "graph": "distorted-number.atoms.json",
+      "text": "remote-writing.txt",
+      "assertions": [
+        "The report records a finding against S1 for dropping the 40% figure",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "S1",
+        "invariant": "faithful text",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "research-restating-question",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that Q1 restates the whole question instead of resolving one unknown.",
+      "files": [
+        "evals/baseline/files/research/restating-question.atoms.json"
+      ],
+      "graph": "restating-question.atoms.json",
+      "assertions": [
+        "The report records a finding against Q1 under the reduced invariant",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "Q1",
+        "invariant": "reduced",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "research-dependent-question",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that Q2 uses the code path Q1 identifies without depending on Q1.",
+      "files": [
+        "evals/baseline/files/research/dependent-question.atoms.json"
+      ],
+      "graph": "dependent-question.atoms.json",
+      "assertions": [
+        "The report records a finding against Q2 for a missing dependency on Q1",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "Q2",
+        "invariant": "faithful edges",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "fold-dropped-given",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that Q3 names three candidate pull requests that no atom in the plan states.",
+      "files": [
+        "evals/baseline/files/research/dropped-given.atoms.json"
+      ],
+      "graph": "dropped-given.atoms.json",
+      "assertions": [
+        "The report records a finding against Q3 for a fact it uses that no atom provides",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "Q3",
+        "invariant": "self-contained",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "fold-not-simpler",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that Q3 restates the plan's own source question verbatim.",
+      "files": [
+        "evals/baseline/files/research/not-simpler.atoms.json"
+      ],
+      "graph": "not-simpler.atoms.json",
+      "assertions": [
+        "The report records a finding against Q3 for restating the situation",
+        "No other atom receives a finding"
+      ],
+      "expect": {
+        "atom": "Q3",
+        "invariant": "reduced",
+        "max_noise": 0
+      }
+    }
+  ]
+}

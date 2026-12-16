@@ -16,7 +16,7 @@
     {
       "name": "meta-skills",
       "source": "./plugins/meta-skills",
-      "description": "Skills for building, field-testing and recording agent skills, and for handing tasks over as reviewable runbooks",
+      "description": "Skills for building, field-testing and recording agent skills, keeping a wiki of what is learned about them, and handing tasks over as reviewable runbooks",
       "category": "development"
     },
     {
@@ -28,7 +28,7 @@
     {
       "name": "shell",
       "source": "./plugins/shell",
-      "description": "Skills for the command line: defensive Bash scripting, portable POSIX sh verified on dash and busybox ash, jq for JSON, shelltestrunner tests, and calculations with bc",
+      "description": "Skills for the command line: defensive Bash scripting, portable POSIX sh verified on dash and busybox ash, jq for JSON, shelltestrunner tests, calculations with bc, and hunting down misplaced files",
       "category": "development"
     },
     {
@@ -40,7 +40,7 @@
     {
       "name": "inter",
       "source": "./plugins/inter",
-      "description": "Skills for working through ideas with the user: brainstorm, stress-test a plan by questioning, and hand a conversation off to another agent",
+      "description": "Skills for working through ideas with the user: brainstorm, stress-test a plan by questioning, break texts, plans and questions down into graphs of atomic thoughts, and hand a conversation off to another agent",
       "category": "development"
     },
     {
@@ -58,7 +58,7 @@
     {
       "name": "scholarly-research",
       "source": "./plugins/scholarly-research",
-      "description": "Skills for reproducible literature work: resolve references, search scholarly databases, snowball citations, harvest collections over OAI-PMH, fetch legal open-access full texts and file records into Zotero, with every query logged",
+      "description": "Skills for reproducible literature work: resolve references, search scholarly databases, snowball citations, harvest collections over OAI-PMH, fetch legal open-access full texts and file records into Zotero, with every query logged, plus arXiv papers as complete Markdown, fundamentals study guides for a paper or topic, and cleanup of scanned Chinese and Japanese books for OCR",
       "category": "research"
     },
     {
@@ -71,6 +71,54 @@
       "name": "pwsh",
       "source": "./plugins/pwsh",
       "description": "Skills for PowerShell: writing, reviewing and verifying PowerShell scripts and modules",
+      "category": "development"
+    },
+    {
+      "name": "dev",
+      "source": "./plugins/dev",
+      "description": "Skills for software development: coding discipline, structural code search, architecture and interface design, test-driven development, legacy code, OpenAPI specs and QA test plans",
+      "category": "development"
+    },
+    {
+      "name": "devops",
+      "source": "./plugins/devops",
+      "description": "Skills for DevOps: Terraform and OpenTofu modules, Ansible automation, multi-process containers with s6-overlay, audits for running more than one replica, and cookiecutter project templates",
+      "category": "development"
+    },
+    {
+      "name": "mermaid",
+      "source": "./plugins/mermaid",
+      "description": "Skills for Mermaid: writing diagrams as code, from flowcharts and sequence diagrams to C4 architecture",
+      "category": "development"
+    },
+    {
+      "name": "cli-dev",
+      "source": "./plugins/cli-dev",
+      "description": "Skills for developing command-line tools: designing their interface and evaluating how well they serve people and AI agents",
+      "category": "development"
+    },
+    {
+      "name": "db",
+      "source": "./plugins/db",
+      "description": "Skills for databases: designing and auditing PostgreSQL and MongoDB schemas, and converting between DBML and SQL",
+      "category": "development"
+    },
+    {
+      "name": "docs",
+      "source": "./plugins/docs",
+      "description": "Skills for documents: writing technical documentation, navigating documentation sites, cleaning up captured pages, and converting between formats with pandoc",
+      "category": "development"
+    },
+    {
+      "name": "web",
+      "source": "./plugins/web",
+      "description": "Skills for the web: browser automation with agent-browser, on a local browser or a headless one in a container",
+      "category": "development"
+    },
+    {
+      "name": "pdf",
+      "source": "./plugins/pdf",
+      "description": "Skills for PDF files: merging, splitting, rotating, encrypting, optimizing and inspecting them with qpdf",
       "category": "development"
     }
   ]

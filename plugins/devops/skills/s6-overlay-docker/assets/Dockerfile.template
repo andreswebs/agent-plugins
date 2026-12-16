@@ -1,0 +1,167 @@
+# =============================================================================
+# Annotated Dockerfile template for s6-overlay v3
+#
+# This is a starting point — pick an appropriate base image, change
+# S6_OVERLAY_VERSION to the version you want to pin, and remove sections
+# you don't need (multi-arch, symlinks tarballs, syslogd).
+#
+# Replace placeholders that look like <THIS> with your own values.
+# =============================================================================
+
+# 1. Choose a base image. Any distro with /bin/sh works.
+#    For multi-arch builds, the BUILDPLATFORM/TARGETARCH ARGs are set by buildx.
+ARG BASE_IMAGE=debian:trixie-slim
+FROM ${BASE_IMAGE}
+
+# 2. Pin the s6-overlay version. Check the latest at:
+#    https://github.com/just-containers/s6-overlay/releases
+ARG S6_OVERLAY_VERSION=3.2.3.0
+
+# 3. Install xz-utils so tar can read the .tar.xz tarballs.
+#    Use the right command for your distro. Combine into one RUN to keep layers thin.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends xz-utils \
+    && rm -rf /var/lib/apt/lists/*
+# Alpine equivalent:
+#   RUN apk add --no-cache xz
+# RHEL/CentOS/Fedora equivalent:
+#   RUN dnf install -y xz && dnf clean all
+
+# 4. Install s6-overlay tarballs.
+#
+#    For a single arch (e.g. linux/amd64 only), this is the simplest form:
+ADD https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-noarch.tar.xz /tmp/
+ADD https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-x86_64.tar.xz /tmp/
+RUN tar -C / -Jxpf /tmp/s6-overlay-noarch.tar.xz \
+    && tar -C / -Jxpf /tmp/s6-overlay-x86_64.tar.xz \
+    && rm /tmp/s6-overlay-*.tar.xz
+
+# --- Multi-arch alternative (uncomment, remove the single-arch block above) ---
+#
+# ARG TARGETARCH
+# RUN set -eux; \
+#     case "${TARGETARCH}" in \
+#       amd64)   S6_ARCH=x86_64  ;; \
+#       arm64)   S6_ARCH=aarch64 ;; \
+#       arm/v7)  S6_ARCH=arm     ;; \
+#       arm/v6)  S6_ARCH=armhf   ;; \
+#       386)     S6_ARCH=i686    ;; \
+#       riscv64) S6_ARCH=riscv64 ;; \
+#       s390x)   S6_ARCH=s390x   ;; \
+#       *) echo "Unsupported TARGETARCH: ${TARGETARCH}" >&2; exit 1 ;; \
+#     esac; \
+#     curl -fsSL -o /tmp/noarch.tar.xz \
+#       "https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-noarch.tar.xz"; \
+#     curl -fsSL -o /tmp/arch.tar.xz \
+#       "https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-${S6_ARCH}.tar.xz"; \
+#     tar -C / -Jxpf /tmp/noarch.tar.xz; \
+#     tar -C / -Jxpf /tmp/arch.tar.xz; \
+#     rm /tmp/noarch.tar.xz /tmp/arch.tar.xz
+
+# --- Optional: /usr/bin/ symlinks for backward compatibility ---
+# Install these if you have legacy scripts with shebangs like
+# #!/usr/bin/with-contenv that you don't want to update yet.
+# Most new images don't need them.
+#
+# ADD https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-symlinks-noarch.tar.xz /tmp/
+# ADD https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-symlinks-arch.tar.xz /tmp/
+# RUN tar -C / -Jxpf /tmp/s6-overlay-symlinks-noarch.tar.xz \
+#     && tar -C / -Jxpf /tmp/s6-overlay-symlinks-arch.tar.xz \
+#     && rm /tmp/s6-overlay-symlinks-*.tar.xz
+
+# --- Optional: syslogd emulation ---
+# Install if your app calls syslog() and expects a syslogd to be running.
+# Don't install if you don't need it; it adds another supervised service.
+#
+# ADD https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/syslogd-overlay-noarch.tar.xz /tmp/
+# RUN tar -C / -Jxpf /tmp/syslogd-overlay-noarch.tar.xz \
+#     && rm /tmp/syslogd-overlay-noarch.tar.xz
+
+# 5. Install your application.
+#    Examples — replace with whatever you actually need.
+# RUN apt-get update && apt-get install -y --no-install-recommends \
+#         nginx \
+#     && rm -rf /var/lib/apt/lists/*
+#
+# COPY ./app /opt/myapp
+# RUN chown -R 1000:1000 /opt/myapp
+
+# 6. Copy your s6 service definitions and any user scripts.
+#    The convention is to keep them in a "rootfs/" subdirectory of your repo
+#    that mirrors the container's filesystem:
+#
+#       rootfs/
+#       ├── etc/
+#       │   ├── cont-init.d/
+#       │   │   └── 01-prepare       (executable shell script)
+#       │   └── s6-overlay/
+#       │       ├── scripts/
+#       │       │   └── myapp-init   (executable)
+#       │       └── s6-rc.d/
+#       │           ├── user/
+#       │           │   └── contents.d/
+#       │           │       ├── myapp
+#       │           │       └── myapp-log-pipeline
+#       │           ├── myapp/
+#       │           │   ├── type             (longrun)
+#       │           │   ├── run              (executable)
+#       │           │   ├── producer-for     (myapp-log)
+#       │           │   └── dependencies.d/
+#       │           │       └── base
+#       │           ├── myapp-log/
+#       │           │   ├── type             (longrun)
+#       │           │   ├── run              (executable)
+#       │           │   ├── consumer-for     (myapp)
+#       │           │   ├── pipeline-name    (myapp-log-pipeline)
+#       │           │   └── dependencies.d/
+#       │           │       ├── base
+#       │           │       └── myapp-log-prepare
+#       │           └── myapp-log-prepare/
+#       │               ├── type             (oneshot)
+#       │               ├── up               (executable single-line execline)
+#       │               └── dependencies.d/
+#       │                   └── base
+COPY rootfs/ /
+
+# 7. Defensive: ensure scripts are executable even if .gitattributes / OS-fs
+#    quirks lost the bit during checkout. Cheaper than diagnosing later.
+RUN find /etc/cont-init.d /etc/cont-finish.d /etc/services.d /etc/s6-overlay \
+        -type f \
+        \( -name run -o -name finish -o -name up -o -name down \
+           -o -path '*/scripts/*' \
+           -o -path '*cont-init.d/*' -o -path '*cont-finish.d/*' \) \
+        -exec chmod +x {} + 2>/dev/null || true
+
+# 8. Container behavior tuning.
+#    Adjust to match your operational requirements; see references/env-vars.md.
+ENV S6_BEHAVIOUR_IF_STAGE2_FAILS=2 \
+    S6_CMD_WAIT_FOR_SERVICES_MAXTIME=30000 \
+    S6_VERBOSITY=1
+
+# Read-only root filesystem? Uncomment:
+# ENV S6_READ_ONLY_ROOT=1
+
+# Kubernetes pod with world-writable /run? Uncomment:
+# ENV S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES=1
+
+# 9. Standard entrypoint. Do NOT override this unless you really know
+#    what you're doing — wrapping /init breaks signal handling.
+ENTRYPOINT ["/init"]
+
+# 10. (Optional) CMD.
+#     - Set a CMD if you have a main process and want the container to
+#       exit when it exits. The CMD will get the container env if you
+#       wrap it with `with-contenv`.
+#     - Omit CMD if your main process is supervised as an s6 longrun
+#       and you want the container to run until something halts it.
+#
+# CMD ["with-contenv", "/usr/local/bin/myapp", "--config", "/etc/myapp.yaml"]
+
+# 11. EXPOSE / HEALTHCHECK / VOLUME / USER as usual.
+# EXPOSE 8080
+# HEALTHCHECK --interval=10s --timeout=3s CMD curl -f http://localhost:8080/health || exit 1
+
+# Note on USER: s6-overlay has limited USER support. For more than one or
+# two services, keep the container running as root and drop privileges
+# per-service using `s6-setuidgid <user>` inside each run script.
+# See references/troubleshooting.md > "won't run as a non-root USER".

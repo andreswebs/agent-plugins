@@ -1,0 +1,7 @@
+WARN  top-level 'run' is missing; the graph has no identity outside this file
+WARN  top-level 'recorded_at' is missing
+WARN  top-level 'revision' is missing
+ERROR A1: 'when' label 'straight' is not an option of D1
+plan: 3 atoms {'action': 1, 'decision': 1, 'final': 1}, depth 3, width 1
+FAIL (1 errors)
+exit: 1

@@ -1,0 +1,130 @@
+{
+  "hunt": {
+    "id": "20260903T120000Z-app-py",
+    "type": "predicate",
+    "predicate": "executed",
+    "path": "/w/wip/app.py",
+    "from_hunt": "20260903T100000Z-app-py"
+  },
+  "surfaces": [
+    {
+      "name": "filesystem",
+      "reachable": true,
+      "reason": null,
+      "plan": "probe",
+      "disposition": "searched"
+    },
+    {
+      "name": "shell-history",
+      "reachable": true,
+      "reason": null,
+      "plan": "probe",
+      "disposition": "searched"
+    },
+    {
+      "name": "transcript",
+      "reachable": true,
+      "reason": null,
+      "plan": "probe",
+      "disposition": "searched"
+    },
+    {
+      "name": "editor-history",
+      "reachable": false,
+      "reason": "no probe in this version",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "git",
+      "reachable": false,
+      "reason": "not asked",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "backup",
+      "reachable": false,
+      "reason": "not asked",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "service:modal",
+      "reachable": false,
+      "reason": "remote control plane, not queried by design",
+      "plan": null,
+      "disposition": "unreachable"
+    }
+  ],
+  "runs": [
+    {
+      "meta": {
+        "run": "001",
+        "probe": "shell",
+        "surface": "shell-history",
+        "exit": 0
+      },
+      "records": [
+        {
+          "type": "haystack",
+          "probe": "probe-shell",
+          "surface": "shell-history",
+          "ts": "2026-09-03T12:00:00Z"
+        },
+        {
+          "type": "event",
+          "probe": "probe-shell",
+          "surface": "shell-history",
+          "ts": "2026-09-03T12:00:01Z",
+          "command": "modal run other/app.py",
+          "when": "2026-08-28T09:00:00Z",
+          "shell": "zsh"
+        }
+      ]
+    },
+    {
+      "meta": {
+        "run": "002",
+        "probe": "witness",
+        "surface": "filesystem",
+        "exit": 0
+      },
+      "records": [
+        {
+          "type": "haystack",
+          "probe": "probe-witness",
+          "surface": "filesystem",
+          "ts": "2026-09-03T12:00:02Z"
+        },
+        {
+          "type": "inference",
+          "probe": "probe-witness",
+          "surface": "filesystem",
+          "ts": "2026-09-03T12:00:03Z",
+          "witness": "/w/wip/__pycache__/app.cpython-313.pyc",
+          "needle": "/w/wip/app.py",
+          "action": "app.py was imported by CPython 313 on this machine",
+          "confidence": "high",
+          "rests_on": []
+        }
+      ]
+    },
+    {
+      "meta": {
+        "run": "003",
+        "probe": "transcript",
+        "surface": "transcript",
+        "exit": 1
+      },
+      "records": [
+        {
+          "type": "haystack",
+          "probe": "probe-transcript",
+          "surface": "transcript",
+          "ts": "2026-09-03T12:00:04Z"
+        }
+      ]
+    }
+  ]
+}

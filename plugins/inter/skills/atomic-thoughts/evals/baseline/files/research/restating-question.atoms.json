@@ -1,0 +1,41 @@
+{
+  "source": "Why did p95 latency on the search endpoint spike after Monday's deploy?",
+  "contribution": "The mechanism responsible for the p95 latency spike after Monday's deploy.",
+  "groups": {
+    "Givens": "The spike is bounded to one deploy.",
+    "Diagnosis": "The spike is attributed to a mechanism."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "p95 latency on the search endpoint rose from 180 ms to 900 ms after Monday's deploy.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "text": "Why did p95 latency on the search endpoint spike after Monday's deploy, and what is the mechanism responsible for the spike?",
+      "group": "Diagnosis",
+      "dependsOn": ["S1"],
+      "verify": "the attributed mechanism reproduces the spike when deployed and removes it when reverted"
+    },
+    {
+      "id": "Q2",
+      "kind": "question",
+      "text": "Which services behind the search endpoint changed in Monday's deploy?",
+      "group": "Diagnosis",
+      "dependsOn": ["S1"],
+      "verify": "the deploy's change list intersected with the endpoint's service dependency graph"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "State the mechanism responsible for the spike and the evidence that ties it to the deploy.",
+      "group": "Diagnosis",
+      "dependsOn": ["Q1", "Q2"]
+    }
+  ]
+}

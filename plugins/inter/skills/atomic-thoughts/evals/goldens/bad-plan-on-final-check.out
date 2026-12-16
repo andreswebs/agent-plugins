@@ -1,0 +1,10 @@
+WARN  top-level 'run' is missing; the graph has no identity outside this file
+WARN  top-level 'recorded_at' is missing
+WARN  top-level 'revision' is missing
+WARN  F1 -> research-assemble.atoms.json: top-level 'run' is missing; the graph has no identity outside this file
+WARN  F1 -> research-assemble.atoms.json: top-level 'recorded_at' is missing
+WARN  F1 -> research-assemble.atoms.json: top-level 'revision' is missing
+ERROR F1: only an action may delegate to a sub-plan
+plan: 3 atoms {'final': 1, 'question': 1, 'statement': 1}, depth 3, width 1
+FAIL (1 errors)
+exit: 1

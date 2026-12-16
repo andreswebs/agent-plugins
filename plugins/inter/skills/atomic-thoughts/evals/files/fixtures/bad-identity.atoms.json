@@ -1,0 +1,13 @@
+{
+  "source": "A formulation set whose identity fields are malformed.",
+  "contribution": "Nothing; it exists to fail.",
+  "run": "bad run",
+  "recorded_at": "2026-13-01",
+  "retired": ["S2"],
+  "revision": 0,
+  "atoms": [
+    {"id": "S1", "kind": "statement", "text": "One claim.", "group": "G", "refs": [""], "dependsOn": []},
+    {"id": "S2", "kind": "statement", "text": "A claim reusing a retired id.", "group": "G", "dependsOn": []},
+    {"id": "S 3", "kind": "statement", "text": "A claim whose id holds a space.", "group": "G", "dependsOn": []}
+  ]
+}

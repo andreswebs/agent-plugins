@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "docs",
+  "version": "0.1.0",
+  "description": "Skills for documents: writing technical documentation, navigating documentation sites, cleaning up captured pages, and converting between formats with pandoc",
+  "author": {
+    "name": "Andre Silva",
+    "email": "andreswebs@pm.me"
+  },
+  "homepage": "https://github.com/andreswebs/agent-plugins/tree/main/plugins/docs",
+  "repository": "https://github.com/andreswebs/agent-plugins",
+  "license": "MIT",
+  "keywords": ["documentation", "diataxis", "markdown", "pandoc"]
+}

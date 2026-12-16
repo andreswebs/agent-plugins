@@ -1,0 +1,7 @@
+{"type":"haystack","probe":"probe-names","surface":"filesystem","ts":"2026-09-03T10:00:00Z","roots":["/w"],"directories":3,"files":12}
+{"type":"hit","probe":"probe-names","surface":"filesystem","ts":"2026-09-03T10:00:01Z","path":"/w/app.py","score":125,"keywords":["app","modal"]}
+{"type":"fact","probe":"probe-stat","surface":"filesystem","ts":"2026-09-03T10:00:02Z","key":"inode","value":"96399629","path":"/w/app.py"}
+{"type":"event","probe":"probe-shell","surface":"shell-history","ts":"2026-09-03T10:00:03Z","command":"modal run wip/app.py","when":null,"source":"/h/.zsh_history"}
+{"type":"orienteering","probe":"probe-shell","surface":"shell-history","ts":"2026-09-03T10:00:04Z","key":"oldest_entry","value":"2026-08-23T00:00:00Z"}
+{"type":"inference","probe":"probe-witness","surface":"filesystem","ts":"2026-09-03T10:00:05Z","witness":"/w/__pycache__/app.cpython-312.pyc","action":"app.py was imported by a python interpreter","confidence":"high","rests_on":["inode"]}
+{"type":"reason","probe":"probe-transcript","surface":"transcript","ts":"2026-09-03T10:00:06Z","reason":"the transcript store is not readable"}

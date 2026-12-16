@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "db",
+  "displayName": "DB",
+  "version": "0.1.0",
+  "description": "Skills for databases: designing and auditing PostgreSQL and MongoDB schemas, and converting between DBML and SQL",
+  "author": {
+    "name": "Andre Silva",
+    "email": "andreswebs@pm.me"
+  },
+  "homepage": "https://github.com/andreswebs/agent-plugins/tree/main/plugins/db",
+  "repository": "https://github.com/andreswebs/agent-plugins",
+  "license": "MIT",
+  "keywords": ["database", "schema-design", "postgresql", "mongodb", "sql", "dbml"]
+}

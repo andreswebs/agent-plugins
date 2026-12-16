@@ -1,0 +1,7 @@
+WARN  top-level 'run' is missing; the graph has no identity outside this file
+WARN  top-level 'recorded_at' is missing
+WARN  top-level 'revision' is missing
+ERROR A1: references <result_of_Q1> but Q1 is not in dependsOn
+plan: 3 atoms {'action': 1, 'final': 1, 'question': 1}, depth 2, width 2
+FAIL (1 errors)
+exit: 1

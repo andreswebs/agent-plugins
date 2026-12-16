@@ -1,0 +1,38 @@
+**Fragmented schedules cost more than the interruptions themselves, so demanding work belongs in protected blocks.** _(what THIS text argues, not what it cites)_
+
+## Foundations
+
+**S1 (statement, Newport 2016)**: Cognitively demanding work requires sustained attention without task switching.
+
+**S2 (statement, Mark et al. 2008)**: Returning to an interrupted task takes about 23 minutes on average.
+
+**S3 (statement, from S1 + S2)**: A fragmented schedule removes more effective time than the interruptions themselves consume.
+
+**S4 (statement, author's prior work)**: The author's own log records 3\_5 focus blocks a week, each tagged \*deep\_work\*; raw data at <https://example.org/log>, export in `focus_log.csv`.
+
+_Group conclusion: Interruptions carry a recovery cost that fragmented schedules multiply._
+
+## Recommendations
+
+**N1 (norm)**: Maximize the output of knowledge work!
+
+**N2 (norm, from N1 + S3)**: Schedule demanding work in uninterrupted blocks of at least ninety minutes!
+
+_Group conclusion: The essay derives a scheduling norm from the recovery cost._
+
+## Graph
+
+```mermaid
+graph TD
+  S1["S1: Cognitively demanding work requires sustained attention w..."]
+  S2["S2: Returning to an interrupted task takes about 23 minutes o..."]
+  S3["S3: A fragmented schedule removes more effective time than th..."]
+  S4["S4: The author's own log records 3_5 focus blocks a week, eac..."]
+  N1[["N1: Maximize the output of knowledge work!"]]
+  N2[["N2: Schedule demanding work in uninterrupted blocks of at lea..."]]
+  S1 --> S3
+  S2 --> S3
+  N1 --> N2
+  S3 --> N2
+```
+exit: 0

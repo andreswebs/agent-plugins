@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "atoms.schema.json",
+  "title": "Atomic thoughts graph",
+  "description": "One .atoms.json file: a formulation set (statements and norms) or a plan (with questions, decisions, actions and one final). The structural rules no schema expresses (acyclic edges, one final, when gates naming an option) belong to the check command. A state file is a copy of the plan whose atoms also carry status, result and recorded_at.",
+  "type": "object",
+  "required": ["atoms"],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "type": "string",
+      "description": "The text's title or path, or the situation verbatim."
+    },
+    "contribution": {
+      "type": "string",
+      "description": "What the text argues, or what executing the plan delivers."
+    },
+    "run": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+      "description": "The run this graph belongs to, kept by every revision of it; with an atom's id it is the atom's identity outside the file. A sub-plan names its own run."
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "The UTC date this revision of the graph was formed."
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The revision of this graph within its run: 1 for the first write, and one more for each corrected or contracted graph after it."
+    },
+    "retired": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/id" },
+      "description": "Ids earlier revisions of this run used and dropped; no atom may take one again."
+    },
+    "context": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Facts no atom needs and contingencies the plan does not commit to checking."
+    },
+    "groups": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Each group name mapped to its one-sentence conclusion."
+    },
+    "transitions": {
+      "type": "array",
+      "items": { "type": "object" },
+      "description": "The contraction log, written by the contract command into a state file."
+    },
+    "atoms": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/atom" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "atom": {
+      "type": "object",
+      "required": ["id", "kind", "text", "dependsOn"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "Unique within the run, prefixed by kind (S, N, Q, D, A, F); never renumbered."
+        },
+        "kind": {
+          "enum": ["statement", "norm", "question", "decision", "action", "final"]
+        },
+        "text": { "type": "string" },
+        "source": {
+          "type": "string",
+          "description": "On a statement: situation, assumption, contracted, or a citation."
+        },
+        "group": { "type": "string" },
+        "refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Identifiers of what the atom is about outside the graph, copied verbatim from the input: a path, a URL, a key or an ID."
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "description": "Every atom whose text or result this atom needs."
+        },
+        "input": {
+          "type": "object",
+          "description": "On an action: parameters as values or <result_of_ID> references."
+        },
+        "verify": {
+          "type": "string",
+          "description": "The observable condition that proves the atom done, or a question's route."
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "description": "On a decision: the labels it chooses among."
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Decision id to the option label that gates this atom."
+        },
+        "plan": {
+          "type": "string",
+          "description": "On an action: the sub-plan file it delegates to, relative to this file."
+        },
+        "note": { "type": "string" },
+        "contractedFrom": {
+          "$ref": "#/$defs/id",
+          "description": "On a statement the contract command created: the retired atom whose result it holds."
+        },
+        "status": {
+          "enum": ["done", "failed", "skipped"],
+          "description": "State file only."
+        },
+        "result": {
+          "description": "State file only: a self-contained sentence or value, or the path of a results file."
+        },
+        "recorded_at": {
+          "type": "string",
+          "format": "date",
+          "description": "State file only: the UTC date the result was recorded."
+        },
+        "citation": {
+          "description": "State file only: where the result came from.",
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["file", "quote", "sha256"],
+              "properties": {
+                "file": { "type": "string", "description": "Path relative to the working directory root." },
+                "quote": { "type": "string", "minLength": 8, "maxLength": 300, "description": "A verbatim passage of the file, whitespace collapsed." },
+                "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "The file's SHA-256 when the result was recorded." }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ref"],
+              "properties": { "ref": { "type": "string", "minLength": 1, "description": "A URL, or the command that produced the result." } }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

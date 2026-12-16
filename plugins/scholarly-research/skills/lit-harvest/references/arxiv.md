@@ -1,10 +1,8 @@
 # arXiv OAI-PMH for harvesting
 
 Base `https://oaipmh.arxiv.org/oai`, the host rewritten in March 2025; the
-old `export.arxiv.org/oai2` answers 301 to it. Keyless. arXiv's terms set
-one limit for every interface: one request every three seconds, on a
-single connection, counted across all your machines. Sleep 3 s between
-pages, `--max-time 120`, and never run two requests in parallel. The docs say the
+old `export.arxiv.org/oai2` answers 301 to it. Keyless. The pace, the meaning of a `403` and the reuse terms are in
+[arxiv-terms.md](arxiv-terms.md). Use `--max-time 120`. The docs say the
 query API is not meant for harvesting; OAI-PMH is.
 
 ## Sets and formats
@@ -30,8 +28,11 @@ curl --silent --get --max-time 120 --output oai-1.xml "https://oaipmh.arxiv.org/
 ```
 
 - Datestamps are last-modification dates, so a `from` window returns new
-  and updated records; `created` inside the `arXiv` format is the
-  submission date and becomes the record line's `date`.
+  and updated records; `created` inside the `arXiv` format becomes
+  the record line's `date`. It is the date of the latest version, not of the
+  first submission: on 2026-12-16, 1706.03762 carried `created` 2023-08-02
+  while `arXivRaw` dated its `v1` 12 Jun 2017. The identifier gives the
+  year and month of the first version; `arXivRaw` dates every version.
 - The token encodes the whole query
   (`verb%3DListRecords%26metadataPrefix%3DarXiv%26from%3D2026-10-14%26set%3Dcs%26skip%3D1300`)
   with `expirationDate` at the next midnight UTC: a harvest interrupted
@@ -42,8 +43,7 @@ curl --silent --get --max-time 120 --output oai-1.xml "https://oaipmh.arxiv.org/
   normal: the probe's first request took 46 s and returned 503, and the
   retry succeeded. The guide retried 5xx at 15, 30, 45 s; allow at least
   that on this host. No `Retry-After` header is sent.
-- 403 means arXiv has blocked the client for crawling: stop the harvest,
-  record `failed` with 403, and do not retry.
+- On a 403, stop the harvest and record `failed` with 403.
 - `Identify` may be served from cache (its `responseDate` was a month
   old), so its values are not a liveness signal.
 
@@ -64,12 +64,8 @@ returned 1,300 records and a `skip=1300` token, then 1,300 more and a
 
 ## Terms
 
-Metadata is CC0 1.0: free to store and redistribute. Full text is not:
-most papers carry arXiv's non-exclusive distribution license, so published
-outputs link to `https://arxiv.org/abs/<id>` and never re-serve the PDF;
-each record's `license` URI tells the CC BY subset apart. arXiv asks that
-published work acknowledge "Thank you to arXiv for use of its open access
-interoperability." Repeated violations of the three-second rule end in a
+As [arxiv-terms.md](arxiv-terms.md) sets out; each record's `license` URI
+tells the Creative Commons papers apart. Repeated violations of the three-second rule end in a
 403 and further requests are treated as an attack.
 
 ## Verified

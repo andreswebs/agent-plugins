@@ -1,0 +1,11 @@
+wave 1:
+  S1 (statement): The median checkout page load time was 1.2 seconds in the March release and 2.4 seconds in the April release.
+  S2 (statement): The April release contained 14 merged pull requests.
+wave 2:
+  Q1 (question): Did the doubling occur in server response time or in client-side rendering?
+  Q2 (question): Which of the 14 pull requests touched files the checkout page depends on?
+wave 3:
+  Q3 (question): Which pull request among <result_of_Q2> accounts for the regression in the phase <result_of_Q1>?
+wave 4:
+  F1 (final): State the pull request that caused the doubling and the mechanism by which it did.
+exit: 0

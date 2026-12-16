@@ -1,0 +1,4 @@
+RANK   SCORE     KW  PATH
+   1     255    2/2  @HAYSTACK@/projects/alpha/.local/plans/migration-rollback.md
+                1:# Migration rollback
+                3:The migration runs forward in one pass. A rollback is a second migration, not

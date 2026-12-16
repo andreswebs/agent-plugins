@@ -1,0 +1,18 @@
+ERROR transitions[0]: 'n' is 2, expected 1
+ERROR transitions[0]: reason 'because I felt like it' is not explicit or blocked
+ERROR transitions[0]: 'folded' must be an object
+ERROR transitions[1]: must be an object
+wave 1:
+  Q1 (question): Did the doubling occur in server response time or in client-side rendering?
+  S2 (statement): The April release contained 14 merged pull requests.
+wave 2:
+  Q2 (question): Which of the 14 pull requests touched files the checkout page depends on?
+wave 3:
+  Q3 (question): Which pull request among <result_of_Q2> accounts for the regression in the phase <result_of_Q1>?
+wave 4:
+  F1 (final): State the pull request that caused the doubling and the mechanism by which it did.
+done: ['S1']
+skipped: []
+failed: []
+blocked: []
+exit: 0

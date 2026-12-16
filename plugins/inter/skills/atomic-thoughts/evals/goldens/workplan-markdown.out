@@ -1,0 +1,83 @@
+**The cause of the empty export, the fix applied, and the row count of a dry run proving the fix.** _(answer-equivalent to the situation below)_
+
+**Situation**: The nightly export job has written an empty CSV every night since Tuesday's deploy, which changed both the export config and the exporter code. Find the cause and fix it.
+
+## How to work this plan
+
+Work in the wave order listed at the bottom. Resolve every question and record its result as a self-contained sentence or value that a stranger could use without seeing how it was produced; when an answer comes from a source, the result names that source. `<result_of_ID>` in an atom's text is a placeholder: replace it with the recorded result of the atom it names. The plan is done when the final atom F1 is resolved; its result is the deliverable.
+
+## Context
+
+The job runs at 02:00 UTC.
+
+If neither the config nor the code explains it, the upstream feed is the next suspect.
+
+## Givens
+
+**S1 (statement, situation)**: The nightly export job has written an empty CSV every night since Tuesday's deploy.
+
+**S2 (statement, situation)**: Tuesday's deploy changed both the export config and the exporter code. _Refs: <https://ci.example.com/deploys/412>._
+
+_Phase conclusion: The regression coincides with a deploy that touched two things._
+
+## Constraints
+
+**N1 (norm)**: Do not restart the job in production before the cause is known!
+
+_Phase conclusion: Production stays untouched until the cause is known._
+
+## Diagnosis
+
+**Q1 (question, from S2)**: Which table does Tuesday's export config name as its source? _Refs: docs/export-runbook.md, <https://ci.example.com/deploys/412>._ _Verify: the table name appears in the deployed config file_
+
+**Q2 (question, from S1 + Q1)**: Does the table \<result\_of\_Q1> return rows when counted? _Verify: a count query against the table returns a number_
+
+**D1 (decision, from Q2)**: Is the cause the config or the code? _Options: config, code._
+
+_Phase conclusion: The cause is localized to config or code._
+
+## Fix
+
+**A1 (action, from D1 + Q1 + N1, when D1 = config)**: Replace the empty table in the export config with the populated production table. _Verify: a dry run of the export writes a CSV with more than zero rows_
+
+**A2 (action, from D1 + N1, when D1 = code)**: Repair the exporter code. _Sub-plan: workplan-subplan.atoms.json._
+
+**F1 (final, from A1 + A2)**: Report the cause, the fix applied, and the dry-run row count.
+
+_Phase conclusion: The chosen branch is repaired and proven by a dry run._
+
+## Graph
+
+```mermaid
+graph TD
+  S1["S1: The nightly export job has written an empty CSV every nig..."]
+  S2["S2: Tuesday's deploy changed both the export config and the e..."]
+  N1[["N1: Do not restart the job in production before the cause is ..."]]
+  Q1(["Q1: Which table does Tuesday's export config name as its source?"])
+  Q2(["Q2: Does the table #lt;result_of_Q1#gt; return rows when counted?"])
+  D1{"D1: Is the cause the config or the code?"}
+  A1["A1: Replace the empty table in the export config with the pop..."]
+  A2["A2: Repair the exporter code."]
+  F1(("F1: Report the cause, the fix applied, and the dry-run row co..."))
+  S2 --> Q1
+  S1 --> Q2
+  Q1 --> Q2
+  Q2 --> D1
+  D1 -->|config| A1
+  Q1 --> A1
+  N1 --> A1
+  D1 -->|code| A2
+  N1 --> A2
+  A1 --> F1
+  A2 --> F1
+```
+
+## Waves
+
+1. N1, S1, S2
+2. Q1
+3. Q2
+4. D1
+5. A1, A2
+6. F1
+exit: 0

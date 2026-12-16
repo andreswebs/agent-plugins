@@ -144,9 +144,8 @@ step 9, whatever the language.
     holds no duplicates, and the reply names both files.
 
 Duties carried by the hits file: OpenAlex and arXiv metadata are CC0;
-arXiv full text is never re-served and a published output acknowledges
-arXiv with "Thank you to arXiv for use of its open access
-interoperability"; Europe PMC data is free; CORE asks research projects to
+arXiv's acknowledgement and the rule for its full text are in
+[references/arxiv-terms.md](references/arxiv-terms.md); Europe PMC data is free; CORE asks research projects to
 contact it for a license and forbids PDF harvesting outside its API; BDTD
 and CiNii records are metadata only, and a hit never copies an author's
 Lattes profile URL; a CiNii abstract is reused only when its

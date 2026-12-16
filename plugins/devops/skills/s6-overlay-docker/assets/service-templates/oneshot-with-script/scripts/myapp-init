@@ -1,0 +1,9 @@
+#!/command/with-contenv sh
+set -e
+
+: "${MYAPP_PORT:=8080}"
+
+mkdir -p /etc/myapp
+cat >/etc/myapp/config <<EOF
+port=${MYAPP_PORT}
+EOF

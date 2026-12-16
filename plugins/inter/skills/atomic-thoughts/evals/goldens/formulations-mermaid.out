@@ -1,0 +1,12 @@
+graph TD
+  S1["S1: Cognitively demanding work requires sustained attention w..."]
+  S2["S2: Returning to an interrupted task takes about 23 minutes o..."]
+  S3["S3: A fragmented schedule removes more effective time than th..."]
+  S4["S4: The author's own log records 3_5 focus blocks a week, eac..."]
+  N1[["N1: Maximize the output of knowledge work!"]]
+  N2[["N2: Schedule demanding work in uninterrupted blocks of at lea..."]]
+  S1 --> S3
+  S2 --> S3
+  N1 --> N2
+  S3 --> N2
+exit: 0

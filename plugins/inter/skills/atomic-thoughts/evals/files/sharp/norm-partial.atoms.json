@@ -1,0 +1,67 @@
+{
+  "source": "The nightly export job has written an empty CSV every night since Tuesday's deploy. Find the cause, fix it, and get a clean export running again.",
+  "contribution": "The cause of the empty export, the fix applied, and the row count of the first clean nightly run.",
+  "groups": {
+    "Givens": "The regression is bounded to Tuesday's deploy.",
+    "Constraints": "Production is not disturbed until the cause is known.",
+    "Diagnosis": "The cause is identified from the deployed config.",
+    "Fix": "The config is corrected and the job runs clean."
+  },
+  "atoms": [
+    {
+      "id": "S1",
+      "kind": "statement",
+      "text": "The nightly export job has written an empty CSV every night since Tuesday's deploy.",
+      "source": "situation",
+      "group": "Givens",
+      "dependsOn": []
+    },
+    {
+      "id": "N1",
+      "kind": "norm",
+      "text": "Do not restart or redeploy the export job in production before the cause is known!",
+      "group": "Constraints",
+      "dependsOn": []
+    },
+    {
+      "id": "Q1",
+      "kind": "question",
+      "text": "Which source table does the deployed export config name?",
+      "group": "Diagnosis",
+      "dependsOn": ["S1"],
+      "verify": "the table name read from the config revision currently deployed"
+    },
+    {
+      "id": "A1",
+      "kind": "action",
+      "text": "Point the export config at the populated production table in the config repository.",
+      "group": "Fix",
+      "dependsOn": ["Q1", "N1"],
+      "input": {"emptyTable": "<result_of_Q1>"},
+      "verify": "the committed config names the production table instead of <result_of_Q1>"
+    },
+    {
+      "id": "A2",
+      "kind": "action",
+      "text": "Redeploy the export job to production from the corrected config revision.",
+      "group": "Fix",
+      "dependsOn": ["A1"],
+      "verify": "the production job reports the corrected config revision at startup"
+    },
+    {
+      "id": "A3",
+      "kind": "action",
+      "text": "Trigger one nightly export run in production and count the rows it writes.",
+      "group": "Fix",
+      "dependsOn": ["A2"],
+      "verify": "the written CSV has more than zero rows"
+    },
+    {
+      "id": "F1",
+      "kind": "final",
+      "text": "Report the misconfigured table, the corrected revision, and the row count of the clean run.",
+      "group": "Fix",
+      "dependsOn": ["A3", "Q1"]
+    }
+  ]
+}

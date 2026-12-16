@@ -1,0 +1,9 @@
+[
+  {"name":"filesystem","reachable":true,"reason":null,"disposition":"searched"},
+  {"name":"shell-history","reachable":true,"reason":null,"disposition":"pending"},
+  {"name":"transcript","reachable":true,"reason":null,"disposition":"pending"},
+  {"name":"editor-history","reachable":true,"reason":"searched by hand","disposition":"pending"},
+  {"name":"git","reachable":false,"reason":"the needle was never committed","disposition":"unreachable"},
+  {"name":"backup","reachable":false,"reason":"no backup surface configured","disposition":"unreachable"},
+  {"name":"service:modal","reachable":false,"reason":"remote control plane, not queried by design","disposition":"unreachable"}
+]

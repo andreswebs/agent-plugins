@@ -1,0 +1,9 @@
+{
+  "source": "A plan reading a result it never declared a dependency on.",
+  "contribution": "Never reached with the right input.",
+  "atoms": [
+    {"id": "Q1", "kind": "question", "text": "What is the value?", "group": "Only", "dependsOn": [], "verify": "a value is recorded"},
+    {"id": "A1", "kind": "action", "text": "Apply the value.", "group": "Only", "dependsOn": [], "input": {"value": "<result_of_Q1>"}, "verify": "the value is applied"},
+    {"id": "F1", "kind": "final", "text": "Report.", "group": "Only", "dependsOn": ["A1", "Q1"]}
+  ]
+}

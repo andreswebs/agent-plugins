@@ -1,0 +1,167 @@
+{
+  "hunt": {
+    "id": "20260903T100000Z-app-py",
+    "type": "location",
+    "confirmed": null,
+    "question": "where is the migration plan",
+    "needles": [
+      "migration"
+    ],
+    "created": "2026-09-03T11:00:00Z",
+    "status": "closed",
+    "verdict": "NOT PROVEN",
+    "declared": null
+  },
+  "surfaces": [
+    {
+      "name": "filesystem",
+      "reachable": true,
+      "reason": null,
+      "plan": "probe",
+      "disposition": "searched"
+    },
+    {
+      "name": "shell-history",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "editor-history",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "transcript",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "git",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "backup",
+      "reachable": false,
+      "reason": "location hunt",
+      "plan": null,
+      "disposition": "unreachable"
+    },
+    {
+      "name": "service:modal",
+      "reachable": false,
+      "reason": "remote control plane, not queried by design",
+      "plan": null,
+      "disposition": "unreachable"
+    }
+  ],
+  "verdict": {
+    "verdict": "NOT PROVEN",
+    "path": null,
+    "facts_run": null,
+    "surfaces": [
+      {
+        "name": "filesystem",
+        "reachable": true,
+        "reason": null,
+        "plan": "probe",
+        "disposition": "searched"
+      },
+      {
+        "name": "shell-history",
+        "reachable": false,
+        "reason": "location hunt",
+        "plan": null,
+        "disposition": "unreachable"
+      },
+      {
+        "name": "editor-history",
+        "reachable": false,
+        "reason": "location hunt",
+        "plan": null,
+        "disposition": "unreachable"
+      },
+      {
+        "name": "transcript",
+        "reachable": false,
+        "reason": "location hunt",
+        "plan": null,
+        "disposition": "unreachable"
+      },
+      {
+        "name": "git",
+        "reachable": false,
+        "reason": "location hunt",
+        "plan": null,
+        "disposition": "unreachable"
+      },
+      {
+        "name": "backup",
+        "reachable": false,
+        "reason": "location hunt",
+        "plan": null,
+        "disposition": "unreachable"
+      },
+      {
+        "name": "service:modal",
+        "reachable": false,
+        "reason": "remote control plane, not queried by design",
+        "plan": null,
+        "disposition": "unreachable"
+      }
+    ],
+    "surface_lines": [
+      "  filesystem: searched",
+      "  shell-history: unreachable (location hunt)",
+      "  editor-history: unreachable (location hunt)",
+      "  transcript: unreachable (location hunt)",
+      "  git: unreachable (location hunt)",
+      "  backup: unreachable (location hunt)",
+      "  service:modal: unreachable (remote control plane, not queried by design)"
+    ],
+    "statement": "the search was bounded to the surfaces listed, each searched or unreachable with a reason",
+    "id": "20260903T100000Z-app-py",
+    "decided_at": "2026-09-03T11:05:00Z"
+  },
+  "runs": [
+    {
+      "meta": {
+        "run": "001",
+        "probe": "names",
+        "surface": "filesystem",
+        "exit": 1,
+        "duration_seconds": 1,
+        "started": "2026-09-03T11:00:10Z",
+        "argv": [
+          "/s/probe-names.bash",
+          "--needle",
+          "migration",
+          "--surface",
+          "filesystem",
+          "--format",
+          "jsonl"
+        ]
+      },
+      "records": [
+        {
+          "type": "haystack",
+          "probe": "probe-names",
+          "surface": "filesystem",
+          "ts": "2026-09-03T11:00:10Z",
+          "roots": [
+            "/w"
+          ],
+          "entries_considered": 40
+        }
+      ]
+    }
+  ]
+}

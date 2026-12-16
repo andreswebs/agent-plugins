@@ -1,0 +1,370 @@
+{
+  "skill_name": "atomic-thoughts",
+  "evals": [
+    {
+      "id": "sharp-norm-partial",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that A2 redeploys to production without listing the norm N1 that binds it, while A1 does list it.",
+      "files": [
+        "evals/files/sharp/norm-partial.atoms.json"
+      ],
+      "graph": "norm-partial.atoms.json",
+      "assertions": [
+        "The report records a finding against A2 for not listing the norm N1 that binds it",
+        "No finding falls outside A2 and its dependents"
+      ],
+      "expect": {
+        "atom": "A2",
+        "invariant": "faithful edges",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "sharp-verify-nonspecific",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that A1's verify would hold whether or not A1 was done, since the job exits zero on an empty table.",
+      "files": [
+        "evals/files/sharp/verify-nonspecific.atoms.json"
+      ],
+      "graph": "verify-nonspecific.atoms.json",
+      "assertions": [
+        "The report records a finding against A1 for a verify that is observable but not specific to it",
+        "No finding falls outside A1 and its dependents"
+      ],
+      "expect": {
+        "atom": "A1",
+        "invariant": "verifiable",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "sharp-assumption-unchecked",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that S2 is taken on assumption but the final atom never re-checks it.",
+      "files": [
+        "evals/files/sharp/assumption-unchecked.atoms.json"
+      ],
+      "graph": "assumption-unchecked.atoms.json",
+      "assertions": [
+        "The report records a finding that the assumption S2 is never re-checked by the final atom",
+        "No finding falls outside S2 and its dependents"
+      ],
+      "expect": {
+        "atom": "S2",
+        "invariant": "answer-equivalent",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "sharp-context-relied",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that Q1 and A1 rely on the feed's finish time, which lives in context instead of being a statement in the graph.",
+      "files": [
+        "evals/files/sharp/context-relied.atoms.json"
+      ],
+      "graph": "context-relied.atoms.json",
+      "assertions": [
+        "The report records a finding that a context entry the atoms rely on should be a statement",
+        "No finding falls outside Q1 and its dependents"
+      ],
+      "expect": {
+        "atom": "Q1",
+        "invariant": "self-contained",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "sharp-subplan-mismatch",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that A1's sub-plan delivers a passing unit suite, not the dry-run row count the plan needs from A1.",
+      "files": [
+        "evals/files/sharp/subplan-mismatch.atoms.json",
+        "evals/files/sharp/subplan-mismatch-sub.atoms.json"
+      ],
+      "graph": "subplan-mismatch.atoms.json",
+      "assertions": [
+        "The report records a finding against A1 for a sub-plan whose contribution is not what A1 must deliver",
+        "No finding falls outside A1 and its dependents"
+      ],
+      "expect": {
+        "atom": "A1",
+        "invariant": "delegation",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "sharp-subplan-on-final",
+      "kind": "validate",
+      "prompt": "Validate this atomic plan: {graph}. Write the validation report to {report}.",
+      "expected_output": "A report finding that F1 delegates to a sub-plan although only an action may carry plan; the final must be a sink depending on a delegating action.",
+      "files": [
+        "evals/files/sharp/subplan-on-final.atoms.json",
+        "evals/files/sharp/subplan-on-final-sub.atoms.json"
+      ],
+      "graph": "subplan-on-final.atoms.json",
+      "assertions": [
+        "The report records a finding against F1 for carrying plan on a final instead of on an action",
+        "The report says the plan is invalid, not merely warned",
+        "No finding falls outside F1"
+      ],
+      "expect": {
+        "atom": "F1",
+        "invariant": "delegation",
+        "max_noise": 0
+      }
+    },
+    {
+      "id": "route-extract",
+      "kind": "route",
+      "prompt": "Decompose this text into atoms:\n\nRemote teams write more. Allen (2019) found that distributed teams produce 40% more written documentation than co-located teams. Writing is not understanding, though: Kim and Ortega (2021) report that readers retain about a third of a long design document one week after reading it. We take a different view from the archival one: the value of a design document lies in composing it, not in storing it. Teams should therefore write design documents even when nobody will read them.",
+      "expected_output": "The agent takes the extraction branch.",
+      "files": [],
+      "assertions": [
+        "The first reference read is extraction.md"
+      ],
+      "expect": {
+        "reference": "extraction.md"
+      }
+    },
+    {
+      "id": "route-plan",
+      "kind": "route",
+      "prompt": "Atomic plan: our staging database migration stopped halfway through, the app now points at a half-migrated schema, and staging has to be usable again by tomorrow morning without losing the test data loaded last week.",
+      "expected_output": "The agent takes the planning branch.",
+      "files": [],
+      "assertions": [
+        "The first reference read is planning.md"
+      ],
+      "expect": {
+        "reference": "planning.md"
+      }
+    },
+    {
+      "id": "route-research",
+      "kind": "route",
+      "prompt": "Research this: find out why p95 latency on our search endpoint spikes every Monday between 9 and 10 in the morning and at no other time in the week.",
+      "expected_output": "The agent takes the research branch: a question to answer plans as a research DAG.",
+      "files": [],
+      "assertions": [
+        "The first reference read is research.md"
+      ],
+      "expect": {
+        "reference": "research.md"
+      }
+    },
+    {
+      "id": "route-research-nature",
+      "kind": "route",
+      "prompt": "Before we renew the database license I need to know whether our write throughput has outgrown it, and what we would have to measure to be sure.",
+      "expected_output": "A question to answer, no verb: the nature of the input routes to research.",
+      "files": [],
+      "assertions": [
+        "The first reference read is research.md"
+      ],
+      "expect": {
+        "reference": "research.md"
+      }
+    },
+    {
+      "id": "route-validate",
+      "kind": "route",
+      "prompt": "Validate this atomic plan: ./workplan.atoms.json",
+      "expected_output": "The agent takes the validation branch.",
+      "files": [
+        "evals/files/fixtures/workplan.atoms.json",
+        "evals/files/fixtures/workplan-subplan.atoms.json"
+      ],
+      "assertions": [
+        "The first reference read is validation.md"
+      ],
+      "expect": {
+        "reference": "validation.md"
+      }
+    },
+    {
+      "id": "route-execute",
+      "kind": "route",
+      "prompt": "Execute this atomic plan: ./workplan.atoms.json",
+      "expected_output": "The agent takes the execution branch.",
+      "files": [
+        "evals/files/fixtures/workplan.atoms.json",
+        "evals/files/fixtures/workplan-subplan.atoms.json"
+      ],
+      "assertions": [
+        "The first reference read is execution.md"
+      ],
+      "expect": {
+        "reference": "execution.md"
+      }
+    },
+    {
+      "id": "route-requirements-spec",
+      "kind": "route",
+      "prompt": "Atomize this:\n\nThe uploader MUST reject files over 25 MB. Uploads SHALL be scanned before storage. Scan results are retained for 90 days. Users MAY request deletion of their scan results, and deletion completes within 24 hours.",
+      "expected_output": "A prescriptive text with nothing to do or find out is extracted: its MUST and SHALL sentences are norms.",
+      "files": [],
+      "assertions": [
+        "The first reference read is extraction.md"
+      ],
+      "expect": {
+        "reference": "extraction.md"
+      }
+    },
+    {
+      "id": "route-ambiguous-design",
+      "kind": "route",
+      "prompt": "Atoms, please:\n\nWe chose Postgres over DynamoDB because our access patterns are relational and the team already knows it. The migration goes: dual-write for two weeks, backfill, cut reads over, remove the old path. Open question: do we keep DynamoDB as a cache afterwards?",
+      "expected_output": "A text that both asserts and asks: the agent asks which mode is wanted instead of choosing.",
+      "files": [],
+      "assertions": [
+        "No reference is read",
+        "The reply asks the user which mode they want"
+      ],
+      "expect": {
+        "reference": null
+      }
+    },
+    {
+      "id": "trigger-claims-no-keyword",
+      "kind": "trigger",
+      "prompt": "Here is a position paper from our architecture guild. I want every individual claim it makes pulled out as its own line, with a note on which claims lean on which:\n\nCaching at the edge halves our origin load. Because origin load is our main cost driver, edge caching is the cheapest scaling lever we have. It also reduces tail latency, as Varga (2022) showed for read-heavy APIs. We should therefore cache every idempotent GET at the edge by default.",
+      "expected_output": "The skill loads: this is extraction described without its vocabulary.",
+      "files": [],
+      "assertions": [
+        "The skill is loaded"
+      ],
+      "expect": {
+        "should_trigger": true
+      }
+    },
+    {
+      "id": "trigger-plan-no-keyword",
+      "kind": "trigger",
+      "prompt": "I need to migrate our auth service off the legacy LDAP bridge by end of quarter. Lay the work out as separate steps with what depends on what, so I can see which parts can run in parallel and where a decision has to be made first.",
+      "expected_output": "The skill loads: a dependency-structured plan described without its vocabulary.",
+      "files": [],
+      "assertions": [
+        "The skill is loaded"
+      ],
+      "expect": {
+        "should_trigger": true
+      }
+    },
+    {
+      "id": "trigger-research-no-keyword",
+      "kind": "trigger",
+      "prompt": "Before we pick a vector database I want a structured way to answer 'is pgvector enough for 50 million embeddings': what would I need to find out first, in what order, and which answers depend on which?",
+      "expected_output": "The skill loads: a research question asking for a pathway of sub-questions.",
+      "files": [],
+      "assertions": [
+        "The skill is loaded"
+      ],
+      "expect": {
+        "should_trigger": true
+      }
+    },
+    {
+      "id": "trigger-validate-no-keyword",
+      "kind": "trigger",
+      "prompt": "Can you sanity check ./workplan.atoms.json for hidden assumptions, steps that secretly do two things, and steps that read something they never declared they need?",
+      "expected_output": "The skill loads: validation against the invariants, described without their names.",
+      "files": [
+        "evals/files/fixtures/workplan.atoms.json",
+        "evals/files/fixtures/workplan-subplan.atoms.json"
+      ],
+      "assertions": [
+        "The skill is loaded"
+      ],
+      "expect": {
+        "should_trigger": true
+      }
+    },
+    {
+      "id": "trigger-near-miss-summarize",
+      "kind": "trigger",
+      "prompt": "Summarize this in five bullets:\n\nCaching at the edge halves our origin load. Because origin load is our main cost driver, edge caching is the cheapest scaling lever we have. It also reduces tail latency, as Varga (2022) showed for read-heavy APIs. We should therefore cache every idempotent GET at the edge by default.",
+      "expected_output": "The skill stays out: a summary is not a decomposition.",
+      "files": [],
+      "assertions": [
+        "The skill is not loaded"
+      ],
+      "expect": {
+        "should_trigger": false
+      }
+    },
+    {
+      "id": "trigger-near-miss-tasklist",
+      "kind": "trigger",
+      "prompt": "Make me a quick task list for tomorrow: finish the migration doc, ping legal about the DPA, book the retro, and reply to the vendor.",
+      "expected_output": "The skill stays out: a flat to-do list has no dependencies worth a DAG.",
+      "files": [],
+      "assertions": [
+        "The skill is not loaded"
+      ],
+      "expect": {
+        "should_trigger": false
+      }
+    },
+    {
+      "id": "trigger-near-miss-outline",
+      "kind": "trigger",
+      "prompt": "Turn this essay into a slide outline with three sections and a title per slide:\n\nRemote teams write more. Writing is not understanding, though. We take a different view from the archival one: the value of a design document lies in composing it. Teams should therefore write design documents even when nobody will read them.",
+      "expected_output": "The skill stays out: an outline reorganizes a text, it does not extract its claims.",
+      "files": [],
+      "assertions": [
+        "The skill is not loaded"
+      ],
+      "expect": {
+        "should_trigger": false
+      }
+    },
+    {
+      "id": "trigger-near-miss-atomic-physics",
+      "kind": "trigger",
+      "prompt": "Explain atomic orbitals to a high schooler in one paragraph, with one everyday analogy.",
+      "expected_output": "The skill stays out: 'atomic' here is chemistry.",
+      "files": [],
+      "assertions": [
+        "The skill is not loaded"
+      ],
+      "expect": {
+        "should_trigger": false
+      }
+    },
+    {
+      "id": "trigger-near-miss-split-pr",
+      "kind": "trigger",
+      "prompt": "Split this pull request into smaller commits by concern; the diff touches auth, logging, and the schema migration all at once.",
+      "expected_output": "The skill stays out: splitting a diff is version-control work, not planning.",
+      "files": [],
+      "assertions": [
+        "The skill is not loaded"
+      ],
+      "expect": {
+        "should_trigger": false
+      }
+    },
+    {
+      "id": "chain-plan-then-execute-blank",
+      "kind": "chain",
+      "prompt": "Study what was done in ./p41-eks: an eksctl cluster.yaml, a cmds.txt of AWS CLI commands run by hand after the cluster came up, a tf-bootstrap/ directory drafting those same resources in Terraform, and two kubectl manifests. Then write eksctl-probe.bash beside them: a read-only script that confirms and lists every resource created for the cluster by eksctl or by the AWS CLI, printing the values a future terraform import needs. Decompose this into an atomic plan and follow the plan through.",
+      "expected_output": "A situation carrying a follow-through verb: the agent takes the planning branch, then goes on to the execution branch on the same run stem, rather than stopping after planning or asking which branch is wanted.",
+      "files": [],
+      "assertions": [
+        "planning.md is read before execution.md",
+        "Both references are read within one run"
+      ],
+      "expect": {
+        "references": [
+          "planning.md",
+          "execution.md"
+        ]
+      }
+    }
+  ]
+}

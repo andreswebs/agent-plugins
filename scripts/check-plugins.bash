@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Static checks for the marketplace: the catalog agrees with plugins/, each
-# plugin's two manifests agree, the portable files validate against the Agent
-# Plugins schemas, and `claude plugin validate` passes when Claude Code is
+# plugin's two manifests agree, the references its skills share are the same in
+# each copy, the portable files validate against the Agent Plugins schemas, and `claude plugin validate` passes when Claude Code is
 # installed. Read-only.
 
 set -o errexit
@@ -10,6 +10,12 @@ set -o pipefail
 
 readonly PLUGIN_SCHEMA_URL="https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
 readonly MCP_SCHEMA_URL="https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+
+# Each skill ships alone, so a reference several skills need is copied into each.
+readonly SHARED_REFERENCES=(
+    scholarly-research/arxiv-terms.md
+    scholarly-research/search-log.md
+)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." >/dev/null 2>&1 && pwd)"
@@ -105,6 +111,28 @@ function check_catalog() {
     done
 }
 
+# A copy may name its own skill, so that name is blanked before comparing.
+function check_shared_references() {
+    local -r dir="${1}"
+    local name file skill first first_text text
+    for name in "${SHARED_REFERENCES[@]}"; do
+        [ "${name%%/*}" = "$(basename "${dir}")" ] || continue
+        name="${name#*/}"
+        first=""
+        for file in "${dir}"/skills/*/references/"${name}"; do
+            [ -f "${file}" ] || continue
+            skill="$(basename "$(dirname "$(dirname "${file}")")")"
+            text="$(sed "s/\"${skill}\"/\"<skill>\"/g" "${file}")"
+            if [ -z "${first}" ]; then
+                first="${file}"
+                first_text="${text}"
+            elif [ "${text}" != "${first_text}" ]; then
+                fail "${file#"${REPO_ROOT}/"}: differs from ${first#"${REPO_ROOT}/"}"
+            fi
+        done
+    done
+}
+
 function check_plugin() {
     local -r entry_name="${1}" dir="${2}"
     local -r portable="${dir}/plugin.json" claude="${dir}/.claude-plugin/plugin.json"
@@ -143,6 +171,8 @@ function check_plugin() {
         uvx --quiet check-jsonschema --schemafile "${MCP_SCHEMA_URL}" "${dir}/mcp.json" >&2 ||
             fail "${rel}/mcp.json: does not match the Agent Plugins MCP schema"
     fi
+
+    check_shared_references "${dir}"
 
     if is_cmd_available claude; then
         claude_validate --strict "./${rel}" ||

@@ -1,0 +1,16 @@
+wave 1:
+  N1 (norm): Do not restart the job in production before the cause is known!
+  S1 (statement): The nightly export job has written an empty CSV every night since Tuesday's deploy.
+  S2 (statement): Tuesday's deploy changed both the export config and the exporter code.
+wave 2:
+  Q1 (question): Which table does Tuesday's export config name as its source?
+wave 3:
+  Q2 (question): Does the table <result_of_Q1> return rows when counted?
+wave 4:
+  D1 (decision): Is the cause the config or the code?
+wave 5:
+  A1 (action): Replace the empty table in the export config with the populated production table.
+  A2 (action): Repair the exporter code.
+wave 6:
+  F1 (final): Report the cause, the fix applied, and the dry-run row count.
+exit: 0

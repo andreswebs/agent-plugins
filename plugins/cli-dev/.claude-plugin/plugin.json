@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "cli-dev",
+  "displayName": "CLI Dev",
+  "version": "0.1.0",
+  "description": "Skills for developing command-line tools: designing their interface and evaluating how well they serve people and AI agents",
+  "author": {
+    "name": "Andre Silva",
+    "email": "andreswebs@pm.me"
+  },
+  "homepage": "https://github.com/andreswebs/agent-plugins/tree/main/plugins/cli-dev",
+  "repository": "https://github.com/andreswebs/agent-plugins",
+  "license": "MIT",
+  "keywords": ["cli", "command-line", "ux", "agent-experience"]
+}

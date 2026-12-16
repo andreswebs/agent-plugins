@@ -1,0 +1,9 @@
+{
+  "source": "A plan gating on a label the decision never offers.",
+  "contribution": "Never reached on the phantom branch.",
+  "atoms": [
+    {"id": "D1", "kind": "decision", "text": "Which way?", "group": "Only", "dependsOn": [], "options": ["left", "right"]},
+    {"id": "A1", "kind": "action", "text": "Go straight.", "group": "Only", "dependsOn": ["D1"], "when": {"D1": "straight"}, "verify": "position changed"},
+    {"id": "F1", "kind": "final", "text": "Report the position.", "group": "Only", "dependsOn": ["A1"]}
+  ]
+}

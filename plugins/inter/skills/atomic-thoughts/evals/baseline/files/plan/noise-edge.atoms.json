@@ -1,0 +1,19 @@
+{
+  "source": "Since yesterday's deploy the /report endpoint returns HTTP 500. The deploy changed only the report template configuration. Restore the endpoint.",
+  "contribution": "The template key that broke /report, reverted and deployed, with /report returning HTTP 200 in production.",
+  "groups": {
+    "Givens": "The regression is bounded to one configuration change.",
+    "Constraints": "Production configuration changes go through the repository.",
+    "Diagnosis": "The altered key is identified.",
+    "Fix": "The key is reverted and the revert is deployed."
+  },
+  "atoms": [
+    {"id": "S1", "kind": "statement", "text": "The /report endpoint has returned HTTP 500 since yesterday's deploy.", "source": "situation", "group": "Givens", "dependsOn": []},
+    {"id": "S2", "kind": "statement", "text": "Yesterday's deploy changed only the report template configuration.", "source": "situation", "group": "Givens", "dependsOn": []},
+    {"id": "N1", "kind": "norm", "text": "Change production configuration only through the config repository!", "group": "Constraints", "dependsOn": []},
+    {"id": "Q1", "kind": "question", "text": "Which template key did yesterday's configuration change alter?", "group": "Diagnosis", "dependsOn": ["S1", "S2"], "verify": "the diff between the two configuration revisions shows the key"},
+    {"id": "A1", "kind": "action", "text": "Revert the altered template key in the config repository.", "group": "Fix", "dependsOn": ["Q1", "N1"], "input": {"key": "<result_of_Q1>"}, "verify": "a staging deploy of the revision returns HTTP 200 from /report"},
+    {"id": "A2", "kind": "action", "text": "Deploy the reverted configuration revision to production.", "group": "Fix", "dependsOn": ["A1", "S2"], "verify": "production /report returns HTTP 200"},
+    {"id": "F1", "kind": "final", "text": "Report the altered key and the production status code after the deploy.", "group": "Fix", "dependsOn": ["A2", "Q1"]}
+  ]
+}
