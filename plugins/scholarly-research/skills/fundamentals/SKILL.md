@@ -147,8 +147,9 @@ an entry and how to write a self-check. The guide points to where each topic is
 taught; it explains a topic only as far as needed to say what it unlocks.
 
 Save it to the path the user named. Otherwise save it to
-`${AGENT_ARTIFACTS_DIR}/fundamentals/<slug>.<UTC>.md`, `<slug>` naming the
-target. Beside it, under the same name ending in `.records.jsonl`, write the
+`${AGENT_ARTIFACTS_DIR}/fundamentals/<slug>.<UTC>.fundamentals.md`, `<slug>`
+naming the target. Beside it, under the same name with `.md` replaced by
+`.records.jsonl` (by default `<slug>.<UTC>.fundamentals.records.jsonl`), write the
 **readings file** that [references/readings.md](references/readings.md)
 describes, one line per confirmed reading, so a reference manager can file them.
 Leave it out when every reading is `unchecked`.
