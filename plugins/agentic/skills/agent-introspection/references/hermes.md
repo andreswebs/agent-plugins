@@ -48,10 +48,24 @@ env | grep -E '^HERMES_'
   interpreter (a venv, a system Python), so a `pip show` or an `import` there
   says nothing about what the runtime can import. Check packages in
   `$HERMES_PYTHON`, not in the shell's python.
-- **`HERMES_REVISION`** — the git commit of the running build.
+- **Version** — from package metadata, never from the environment or the
+  install path. `HERMES_REVISION` is gone from newer builds, and packaged
+  installs no longer encode the version in the install path (a Nix store
+  path can legitimately read `hermes-agent-0.0.0` while running 1.0.6), so
+  both routes silently under-report:
+
+  ```sh
+  "$HERMES_PYTHON" -c 'import importlib.metadata as im; print(im.version("hermes-agent"))'
+  ```
+
+  Corroborate with `hermes --version` — the two can disagree on the display
+  string, and the metadata value is the one other tools can parse.
 - **`HERMES_BUNDLED_SKILLS` / `HERMES_BUNDLED_PLUGINS`** — read-only
   directories holding the shipped defaults. Local skills and plugins under
-  `${HERMES_HOME}` override or add to them.
+  `${HERMES_HOME}` override or add to them. Packaged installs also expose
+  `HERMES_INSTALL_ROOT`, `HERMES_MANAGED`, `HERMES_OPTIONAL_SKILLS`,
+  `HERMES_TUI_DIR`, `HERMES_WEB_DIST` and `HERMES_WEBAPP_DIST`; the set
+  varies by install method, so read what is present rather than assuming it.
 
 Any module's live source resolves from the runtime interpreter, which beats
 remembering a store or site-packages path, because those pin hashes and
@@ -115,7 +129,10 @@ Two schema facts that pattern-matching gets wrong:
   column; the name pattern-matching supplies is the one that errors. Convert
   with `datetime(started_at,'unixepoch')`.
 - Read `.schema <table>` before writing a query; column sets drift per
-  version.
+  version. The drift is fast on the 1.0 line: 1.0.6 already carries
+  `handoff_state`, `pinned`, `tool_names`, `profile_name`,
+  `prompt_cache_clock`, `project_id` and more, so treat the cost columns
+  above as a floor, not the schema.
 
 **`estimated_cost_usd` is the harness's own estimate** — token counts times
 an internal price table — and `actual_cost_usd` is empty unless billing was

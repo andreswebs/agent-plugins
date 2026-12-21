@@ -58,7 +58,17 @@ function probe_system() {
 
 function probe_version() {
     section "Hermes build"
+    # HERMES_REVISION was dropped by upstream packaging in the 1.0 line: a "-"
+    # here is itself a finding (newer packaging). The package version below
+    # is the authoritative build identifier — paths and env no longer carry
+    # the version.
     printf 'HERMES_REVISION    %s\n' "${HERMES_REVISION:-"-"}"
+    if [ -n "${HERMES_PYTHON:-}" ] && command -v "${HERMES_PYTHON}" >/dev/null 2>&1; then
+        printf 'package version    %s\n' \
+            "$("${HERMES_PYTHON}" -c 'import importlib.metadata as im; print(im.version("hermes-agent"))' 2>/dev/null || echo "-")"
+    else
+        printf 'package version    -\n'
+    fi
     printf 'hermes --version   %s\n' "$(run hermes --version)"
     if [ -n "${HERMES_PYTHON:-}" ]; then
         printf 'runtime modules:\n'
