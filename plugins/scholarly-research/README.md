@@ -18,6 +18,7 @@ paper or topic assumes, and prepare scanned Chinese and Japanese books for OCR.
 | `lit-harvest`           | Harvests every record of a collection, journal, set or category in a date window over OAI-PMH from SciELO, SciELO Preprints or arXiv, resumable | `/scholarly-research:lit-harvest`           |
 | `lit-fulltext`          | Fetches the full text of a known work and records which source holds it, which version it is and under which license                            | `/scholarly-research:lit-fulltext`          |
 | `lit-zotero`            | Files records into a Zotero collection as metadata-only items, deduplicated, and reads back citation keys                                       | `/scholarly-research:lit-zotero`            |
+| `lit-synthesis`         | Turns a research question into a cited, structured report by running the pipeline above it, with a fixed citation discipline and a negative-results contract | `/scholarly-research:lit-synthesis`         |
 | `arxiv`                 | Converts an arXiv paper to Markdown with its equations, tables, references and figures, and checks the result against arXiv's HTML              | `/scholarly-research:arxiv`                 |
 | `fundamentals`          | Builds a study guide of what a paper, book, lecture or topic assumes: ordered topics with curriculum position, checked reading and self-check   | `/scholarly-research:fundamentals`          |
 | `cjk-ocr-preprocessing` | Prepares a scanned Chinese or Japanese book for OCR: cleans every page, flags pages to check, and reassembles a PDF with an optional text layer | `/scholarly-research:cjk-ocr-preprocessing` |
@@ -29,7 +30,10 @@ carries its own copy of the references it needs. The copies are kept the same by
 
 The skills connect through files, so each also works alone: `arxiv` or
 `lit-fulltext` can supply the paper `fundamentals` reads, and the readings file
-`fundamentals` writes is in the record shape `lit-zotero` files.
+`fundamentals` writes is in the record shape `lit-zotero` files. `lit-synthesis`
+sits on top of the `lit-*` stages and consumes the files they write — it plans
+the searches, hands each stage to its skill, and composes the report, so a
+report run is reproducible from the artifacts it lists.
 
 ## Environment
 
